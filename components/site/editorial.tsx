@@ -8,7 +8,7 @@ import { Marquee } from "@/components/motion/marquee"
 import { useLanguage } from "@/components/site/language"
 import { finePointer, gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap"
 
-const PHOTO = asset("/photos/perfil-editorial.jpg")
+const PHOTO = asset("/photos/veronica-magno.jpg")
 const mix = gsap.utils.interpolate
 const smooth = (p: number) => p * p * (3 - 2 * p)
 
@@ -141,7 +141,7 @@ export function Editorial() {
             alt=""
             fill
             sizes="100vw"
-            className="photo object-cover object-[50%_35%]"
+            className="photo object-cover object-[50%_8%]"
           />
         </figure>
         <Marquee
@@ -160,7 +160,7 @@ export function Editorial() {
           alt=""
           fill
           sizes="100vw"
-          className="photo object-cover object-[50%_35%]"
+          className="photo object-cover object-[50%_8%]"
         />
       </div>
     </section>

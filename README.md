@@ -46,8 +46,7 @@ Cada envio para a branch `main` atualiza o site no GitHub Pages (`.github/workfl
 
 ## Pendências
 
-- A foto de perfil é provisória (Jacky Zeng, Unsplash). Troque `public/photos/perfil-editorial.jpg` e `public/photos/placeholder-perfil.jpg`.
-- Antes de tornar o repositório público, confirme que a licença da fonte Brier permite distribuir o arquivo.
+- Confirmar que a licença da fonte Brier permite uso em site e distribuir o arquivo.
 
 ## Conferir
 

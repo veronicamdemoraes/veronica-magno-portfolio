@@ -50,19 +50,17 @@ export function AboutCards() {
             </ul>
           </CardContent>
         </Card>
-
-        {/* TODO Veronica: foto provisória, de Jacky Zeng no Unsplash. Troque o arquivo. */}
         <figure
           data-reveal
           data-portrait
           className="relative min-h-72 overflow-hidden rounded-4xl bg-foreground"
         >
           <Image
-            src={asset("/photos/perfil-editorial.jpg")}
-            alt=""
+            src={asset("/photos/veronica-magno.jpg")}
+            alt="Veronica Magno"
             fill
             sizes="(min-width: 64rem) 34vw, (min-width: 48rem) 50vw, 100vw"
-            className="photo object-cover object-[50%_35%]"
+            className="photo object-cover object-[50%_8%]"
           />
         </figure>
 

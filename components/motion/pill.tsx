@@ -22,9 +22,8 @@ function Face({ name }: { name: PillName }) {
   if (name === "logo")
     return (
       <span className="pill-face bg-secondary">
-        {/* TODO Veronica: foto provisória, de Jacky Zeng no Unsplash. Troque o arquivo. */}
         <Image
-          src={asset("/photos/placeholder-perfil.jpg")}
+          src={asset("/photos/veronica-magno-rosto.jpg")}
           alt=""
           fill
           sizes="160px"
