@@ -1,0 +1,90 @@
+/* Tipografia do site: Mona Sans para o texto, Brier para as palavras de ênfase. */
+@theme {
+  --text-statement: clamp(1.875rem, 1.1rem + 3.4vw, 4.25rem);
+  --text-title: clamp(1.375rem, 1.05rem + 1.5vw, 2.25rem);
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --spacing-section: clamp(4.5rem, 2rem + 9vw, 10rem);
+  --ease-brand: cubic-bezier(0.2, 0.7, 0, 1);
+}
+
+@layer base {
+  :root {
+    --header-h: 3.5rem;
+    --subnav-h: 2.75rem;
+    --hero-top: 0rem;
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --hero-top: clamp(1.75rem, 0.5rem + 4vh, 4rem);
+    }
+  }
+  body {
+    font-weight: 450;
+    text-rendering: optimizeLegibility;
+  }
+  p,
+  dd,
+  li,
+  h1,
+  h2,
+  h3 {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Título de abertura de cada página */
+@utility type-display {
+  font-size: clamp(2.25rem, 0.5rem + 4.6vw, 5.75rem);
+  font-weight: 760;
+  font-stretch: 93%;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* Frases grandes e títulos de seção */
+@utility type-statement {
+  font-size: var(--text-statement);
+  font-weight: 700;
+  font-stretch: 93%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Títulos de cards e projetos */
+@utility type-title {
+  font-size: var(--text-title);
+  font-weight: 720;
+  font-stretch: 93%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Rótulos pequenos em Geist Mono */
+@utility type-label {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Palavra de ênfase em Brier */
+@utility type-emphasis {
+  font-family: var(--font-brier);
+  font-size: 1.04em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0.83;
+  letter-spacing: -0.0227em;
+  text-transform: uppercase;
+}

@@ -49,10 +49,17 @@ const names = Object.fromEntries(GROUPS.flatMap((g) => g.tokens))
 function restore(): Theme {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) ?? "null")
-    if (saved?.light?.primary && saved?.dark?.primary && saved.radius)
-      return saved
+    if (saved?.light?.primary && saved?.dark?.primary && saved.radius) {
+      // Temas guardados antes de um token novo existir ganham o valor padrão.
+      const { shadcn } = PRESETS
+      return {
+        ...saved,
+        light: { ...shadcn.light, ...saved.light },
+        dark: { ...shadcn.dark, ...saved.dark },
+      }
+    }
   } catch {}
-  return PRESETS.shadcn
+  return PRESETS.vero
 }
 
 const same = (a: Theme, b: Theme) => toCss(a) === toCss(b)
@@ -64,7 +71,7 @@ export function Studio({
   mode: Mode
   onModeChange: (mode: Mode) => void
 }) {
-  const [theme, setTheme] = React.useState<Theme>(PRESETS.shadcn)
+  const [theme, setTheme] = React.useState<Theme>(PRESETS.vero)
   const [copied, setCopied] = React.useState(false)
   const [manual, setManual] = React.useState(false)
 
@@ -229,11 +236,11 @@ export function Studio({
           </Button>
           <Button
             variant="ghost"
-            onClick={() => update(PRESETS.shadcn)}
-            disabled={preset === "shadcn"}
+            onClick={() => update(PRESETS.vero)}
+            disabled={preset === "vero"}
           >
             <RotateCcwIcon data-icon="inline-start" />
-            Voltar ao padrão
+            Voltar ao tema do site
           </Button>
           <p className="text-sm text-muted-foreground">
             Cole o tema copiado numa conversa com o Claude e peça “aplica este

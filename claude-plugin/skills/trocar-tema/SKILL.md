@@ -24,12 +24,14 @@ Change the look in one place, `app/globals.css`, and let every component follow.
 | Request | Tokens |
 | --- | --- |
 | Cor do botão, cor de destaque | `primary` and `primary-foreground` |
+| Palavras em destaque nos títulos | `emphasis` |
 | Fundo do site | `background` and `foreground` |
 | Cards | `card` and `card-foreground` |
 | Menus e janelas | `popover` and `popover-foreground` |
 | Texto mais claro ou apagado | `muted-foreground` |
 | Bordas | `border` and `input` |
 | Contorno de foco | `ring` |
+| Linhas topográficas do fundo | `--topo` in `app/globals.css` (follows `secondary` and `card`) |
 | Cantos | `radius` |
 
 ## Always

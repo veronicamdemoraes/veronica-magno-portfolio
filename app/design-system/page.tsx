@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { StudioPage } from "@/components/design-system/studio-page"
 
 export const metadata: Metadata = {
-  title: "Design system",
+  title: "Design system | Veronica Magno",
   robots: { index: false },
 }
 

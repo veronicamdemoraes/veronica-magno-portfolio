@@ -14,7 +14,7 @@ const KEYS = [
   "background", "foreground", "card", "card-foreground", "popover",
   "popover-foreground", "primary", "primary-foreground", "secondary",
   "secondary-foreground", "muted", "muted-foreground", "accent",
-  "accent-foreground", "destructive", "border", "input", "ring",
+  "accent-foreground", "destructive", "border", "input", "ring", "emphasis",
 ]
 const VALUE = /^(#[0-9a-f]{3,8}|(oklch|rgb|rgba|hsl|hsla)\([\d.,%\s/a-z-]+\))$/i
 const block = (css, sel) => {

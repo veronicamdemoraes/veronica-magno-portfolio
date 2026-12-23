@@ -10,7 +10,7 @@ export type Theme = {
   dark: Tokens
 }
 
-export const PRESETS: Record<string, Theme> = { shadcn, vero }
+export const PRESETS: Record<string, Theme> = { vero, shadcn }
 
 export const GROUPS: { title: string; tokens: [string, string][] }[] = [
   {
@@ -20,6 +20,7 @@ export const GROUPS: { title: string; tokens: [string, string][] }[] = [
       ["primary-foreground", "Texto do botão"],
       ["background", "Fundo da página"],
       ["foreground", "Texto principal"],
+      ["emphasis", "Palavras em destaque"],
     ],
   },
   {

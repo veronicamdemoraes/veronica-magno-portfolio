@@ -198,13 +198,15 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
 
         <Section title="Texto">
           <div className="flex flex-col gap-4">
-            <p className="text-5xl font-semibold tracking-tight">
-              Título grande
+            <p className="type-display">
+              Título de{" "}
+              <span className="type-emphasis text-emphasis">página</span>
             </p>
-            <p className="text-3xl font-semibold tracking-tight">
-              Título de seção
+            <p className="type-statement">
+              Frase com <span className="type-emphasis">ênfase</span>
             </p>
-            <p className="text-xl font-medium">Título de card</p>
+            <p className="type-title">Título de card</p>
+            <p className="type-label text-muted-foreground">Rótulo em mono</p>
             <p className="max-w-prose">
               Texto corrido, para contar o contexto, o problema e as decisões de
               cada projeto.
@@ -220,6 +222,7 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
             <Button>Principal</Button>
             <Button variant="secondary">Secundário</Button>
             <Button variant="outline">Contorno</Button>
+            <Button variant="inverse">Inverso</Button>
             <Button variant="ghost">Discreto</Button>
             <Button variant="link">Link</Button>
             <Button variant="destructive">Apagar</Button>
@@ -234,12 +237,29 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
             <Button size="sm">Pequeno</Button>
             <Button>Normal</Button>
             <Button size="lg">Grande</Button>
+            <Button size="pill-sm">Pílula pequena</Button>
+            <Button size="pill">Pílula</Button>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Badge>Novo</Badge>
             <Badge variant="secondary">UX/UI</Badge>
             <Badge variant="outline">2026</Badge>
             <Badge variant="destructive">Erro</Badge>
+          </div>
+        </Section>
+
+        <Section title="Cards">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {(["default", "plain", "secondary", "primary"] as const).map(
+              (variant) => (
+                <Card key={variant} size="lg" variant={variant}>
+                  <CardHeader>
+                    <CardTitle>{variant}</CardTitle>
+                  </CardHeader>
+                  <CardContent>Texto dentro do card.</CardContent>
+                </Card>
+              )
+            )}
           </div>
         </Section>
 

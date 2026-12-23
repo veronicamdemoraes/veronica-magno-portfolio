@@ -1,0 +1,292 @@
+/* Animações do site. As cores vêm sempre dos tokens de app/globals.css. */
+
+/* ---------- Tela de loading ---------- */
+#loader {
+  display: none;
+}
+html[data-loading] {
+  overflow: hidden;
+}
+html[data-loading] #loader {
+  display: block;
+}
+
+/* ---------- Palavras com máscara ---------- */
+.word {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0.12em 0.05em 0.14em;
+  margin: -0.12em -0.05em -0.14em;
+}
+.word > .word-in {
+  display: inline-block;
+}
+
+/* ---------- Pílulas dos títulos ---------- */
+.pill {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 1.15em;
+  height: 0.72em;
+  margin-inline: 0.04em;
+  border-radius: 999px;
+}
+.pill-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.pill-face:last-child {
+  translate: 0 101%;
+  transition: translate 0.55s var(--ease-brand);
+}
+.pill:hover .pill-face:last-child {
+  translate: 0 0;
+}
+
+/* ---------- Fundo topográfico ---------- */
+.topo-still {
+  background: var(--topo);
+  mask: var(--topo-image) center / cover no-repeat;
+}
+
+/* ---------- Botão magnético ---------- */
+[data-magnetic] {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+}
+
+/* ---------- Botão com texto que rola ---------- */
+.roll {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0 round 999px);
+}
+.roll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--foreground);
+  translate: 0 101%;
+  transition: translate 0.55s var(--ease-brand);
+}
+.roll > * {
+  transition: translate 0.55s var(--ease-brand);
+}
+.roll > .roll-text {
+  text-shadow: 0 3rem 0 var(--background);
+}
+.roll > svg {
+  filter: drop-shadow(0 3rem 0 var(--background));
+  transition-delay: 0.04s;
+}
+.roll:is(:hover, :focus-visible)::before {
+  translate: 0 0;
+}
+.roll:is(:hover, :focus-visible) > * {
+  translate: 0 -3rem;
+}
+
+/* ---------- Cursor ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor[data-visible] {
+  opacity: 1;
+}
+.cursor > span {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  transition: scale 0.5s var(--ease-brand);
+}
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  box-shadow: 0 0 0 1.5px var(--primary-foreground);
+}
+.cursor-ring {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--foreground);
+  scale: 0;
+}
+.cursor-label {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  scale: 0;
+}
+.cursor.dark .cursor-ring {
+  border-color: var(--primary);
+}
+.cursor[data-state="hover"] .cursor-ring {
+  scale: 1;
+}
+.cursor[data-state="hover"] .cursor-dot {
+  scale: 0.6;
+}
+.cursor[data-state="label"] .cursor-label {
+  scale: 1;
+}
+.cursor[data-state="label"] .cursor-dot {
+  scale: 0;
+}
+.cursor[data-down] .cursor-ring {
+  scale: 0.82;
+}
+html[data-cursor],
+html[data-cursor] :is(a, button, [role="button"]) {
+  cursor: none;
+}
+
+/* ---------- Mapa de competências ---------- */
+@keyframes node-float {
+  50% {
+    translate: -50% calc(-50% - 5px);
+  }
+}
+.skill-node {
+  translate: -50% -50%;
+}
+[data-drawn] .skill-node {
+  animation: node-float var(--float, 6s) ease-in-out var(--float-delay, 0s)
+    infinite;
+}
+[data-drawn][data-active] .skill-node {
+  animation-play-state: paused;
+}
+
+/* ---------- Imagem dos destaques do case ---------- */
+.highlight-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--popover);
+  border-radius: inherit;
+  opacity: 0;
+  scale: 1.04;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease-out,
+    scale 0.5s ease-out;
+}
+[data-shown] > .highlight-image {
+  opacity: 1;
+  scale: 1;
+}
+@media (max-width: 59.99rem) {
+  .highlight[data-shown] {
+    min-height: min(18rem, 60vh);
+  }
+}
+@media (min-width: 60rem) {
+  .highlight[data-shown] {
+    overflow: visible;
+    z-index: 5;
+  }
+  .highlight-image {
+    inset: auto auto 0 0;
+    width: auto;
+    max-width: calc(200% + 0.75rem);
+    height: min(22rem, 46vh);
+    object-fit: cover;
+    border-radius: var(--radius-4xl);
+    box-shadow: 0 0 0 1px var(--border);
+    transform-origin: 0 100%;
+  }
+  .highlight:nth-child(n + 3) .highlight-image {
+    left: auto;
+    right: 0;
+    transform-origin: 100% 100%;
+  }
+  .highlight:not([data-shown]) .highlight-image {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Faixa editorial: a foto cresce até a tela inteira ---------- */
+.editorial-stage {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--spacing-section);
+}
+.editorial-card {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  width: min(78vw, 30rem);
+  aspect-ratio: 4 / 5;
+  margin: calc(-1 * clamp(1.5rem, 5vw, 5rem)) auto;
+  border-radius: 1.75rem;
+}
+[data-expand] {
+  height: 240svh;
+}
+[data-expand] .editorial-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 0;
+}
+[data-expand] .editorial-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  aspect-ratio: auto;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-r);
+}
+[data-expand] .editorial-card img {
+  scale: var(--photo-scale, 1.18);
+}
+[data-expand] .marquee {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+}
+[data-expand] .marquee:first-child {
+  translate: 0 -100%;
+}
+.photo {
+  filter: grayscale(1) contrast(1.05) brightness(0.88);
+}
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
