@@ -1,5 +1,6 @@
 "use client"
 
+import { asset } from "@/lib/asset"
 import * as React from "react"
 import Image from "next/image"
 
@@ -7,7 +8,7 @@ import { Marquee } from "@/components/motion/marquee"
 import { useLanguage } from "@/components/site/language"
 import { finePointer, gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap"
 
-const PHOTO = "/photos/perfil-editorial.jpg"
+const PHOTO = asset("/photos/perfil-editorial.jpg")
 const mix = gsap.utils.interpolate
 const smooth = (p: number) => p * p * (3 - 2 * p)
 

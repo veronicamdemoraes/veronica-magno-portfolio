@@ -1,5 +1,6 @@
 "use client"
 
+import { asset } from "@/lib/asset"
 import * as React from "react"
 
 import { reducedMotion } from "@/lib/motion/gsap"
@@ -78,7 +79,7 @@ export function Topo({
   shape?: "light" | "dark"
   interactive?: boolean
 }) {
-  const url = `/topo/topo-${shape}.svg`
+  const url = asset(`/topo/topo-${shape}.svg`)
   const ref = React.useRef<SVGSVGElement>(null)
   const [ready, setReady] = React.useState(false)
   const id = React.useId()

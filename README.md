@@ -40,6 +40,10 @@ npm run theme -- --save meu-tema   # guarda o tema atual
 - `components/design-system/`: a página do design system
 - `claude-plugin/`: o plugin que ensina este design system ao Claude
 
+## Publicar
+
+Cada envio para a branch `main` atualiza o site no GitHub Pages (`.github/workflows/deploy.yml`). Na primeira vez, escolha **GitHub Actions** em Settings > Pages > Source.
+
 ## Pendências
 
 - A foto de perfil é provisória (Jacky Zeng, Unsplash). Troque `public/photos/perfil-editorial.jpg` e `public/photos/placeholder-perfil.jpg`.

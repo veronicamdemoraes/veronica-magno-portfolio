@@ -1,5 +1,6 @@
 "use client"
 
+import { asset } from "@/lib/asset"
 import { ArrowUpRightIcon } from "lucide-react"
 import Image from "next/image"
 
@@ -57,7 +58,7 @@ export function AboutCards() {
           className="relative min-h-72 overflow-hidden rounded-4xl bg-foreground"
         >
           <Image
-            src="/photos/perfil-editorial.jpg"
+            src={asset("/photos/perfil-editorial.jpg")}
             alt=""
             fill
             sizes="(min-width: 64rem) 34vw, (min-width: 48rem) 50vw, 100vw"

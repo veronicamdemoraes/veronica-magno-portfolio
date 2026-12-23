@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset"
 import Image from "next/image"
 
 import { Sparkle, VeroLogo } from "@/components/site/vero-logo"
@@ -23,7 +24,7 @@ function Face({ name }: { name: PillName }) {
       <span className="pill-face bg-secondary">
         {/* TODO Veronica: foto provisória, de Jacky Zeng no Unsplash. Troque o arquivo. */}
         <Image
-          src="/photos/placeholder-perfil.jpg"
+          src={asset("/photos/placeholder-perfil.jpg")}
           alt=""
           fill
           sizes="160px"

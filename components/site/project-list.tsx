@@ -1,5 +1,6 @@
 "use client"
 
+import { asset } from "@/lib/asset"
 import * as React from "react"
 import {
   BookSearchIcon,
@@ -201,8 +202,8 @@ function ProjectCase({ project }: { project: Project }) {
           className="relative aspect-square overflow-hidden rounded-4xl min-[60rem]:h-full min-[60rem]:min-h-(--media) min-[60rem]:w-(--media)"
         >
           <video
-            src={project.video}
-            poster={project.poster}
+            src={asset(project.video)}
+            poster={asset(project.poster)}
             aria-label={project.short}
             className="pointer-events-none absolute inset-0 size-full object-cover"
             autoPlay
@@ -250,7 +251,7 @@ function ProjectCase({ project }: { project: Project }) {
                 <p className="text-sm">{item.text}</p>
               </div>
               <Image
-                src={project.highlightImages[i]}
+                src={asset(project.highlightImages[i])}
                 alt={on ? item.title : ""}
                 width={1200}
                 height={900}
