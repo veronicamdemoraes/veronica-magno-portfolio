@@ -1,0 +1,7 @@
+{
+  "name": "vero-design-system",
+  "version": "0.1.0",
+  "description": "Ensina o Claude a construir o portfólio da Veronica Magno sempre com o design system dela, feito em shadcn/ui, e a trocar cores e cantos num só lugar.",
+  "author": { "name": "Veronica Magno" },
+  "keywords": ["shadcn", "design-system", "portfolio"]
+}

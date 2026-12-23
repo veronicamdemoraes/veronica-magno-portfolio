@@ -1,0 +1,26 @@
+{
+  "label": "Vero",
+  "radius": "0.625rem",
+  "light": {
+    "background": "#f4f4ed", "foreground": "#282c20",
+    "card": "#fafaf5", "card-foreground": "#282c20",
+    "popover": "#fafaf5", "popover-foreground": "#282c20",
+    "primary": "#d2ff00", "primary-foreground": "#282c20",
+    "secondary": "#dde1d2", "secondary-foreground": "#282c20",
+    "muted": "#e9ebe0", "muted-foreground": "#595c51",
+    "accent": "#dde1d2", "accent-foreground": "#282c20",
+    "destructive": "#c1121f",
+    "border": "#c7c8c0", "input": "#c7c8c0", "ring": "#282c20"
+  },
+  "dark": {
+    "background": "#282c20", "foreground": "#f4f4ed",
+    "card": "#343a26", "card-foreground": "#f4f4ed",
+    "popover": "#343a26", "popover-foreground": "#f4f4ed",
+    "primary": "#d2ff00", "primary-foreground": "#282c20",
+    "secondary": "#434a35", "secondary-foreground": "#f4f4ed",
+    "muted": "#3b422d", "muted-foreground": "#b4b8a5",
+    "accent": "#434a35", "accent-foreground": "#f4f4ed",
+    "destructive": "#ff8a80",
+    "border": "#525648", "input": "#525648", "ring": "#b2c73a"
+  }
+}

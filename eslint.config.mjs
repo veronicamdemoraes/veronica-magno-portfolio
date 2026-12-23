@@ -9,10 +9,16 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    "artifact/dist/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Código do shadcn/ui: mantido igual ao original.
+    files: ["components/ui/**"],
+    rules: { "react-hooks/set-state-in-effect": "off" },
+  },
 ]);
 
 export default eslintConfig;
