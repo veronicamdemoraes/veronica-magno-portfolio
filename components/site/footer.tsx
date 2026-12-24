@@ -7,14 +7,10 @@ import { useMotion } from "@/components/motion/motion-provider"
 import { Clock } from "@/components/site/clock"
 import { useLanguage } from "@/components/site/language"
 import { LinkButton } from "@/components/site/link-button"
-import { VeroLogo } from "@/components/site/vero-logo"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { LINKS } from "@/content/site"
-import { gsap, reducedMotion, useGSAP } from "@/lib/motion/gsap"
 import { useReveals } from "@/lib/motion/use-reveals"
-import { wavePath } from "@/lib/motion/wave"
-import { VERO_PATH, VERO_VIEWBOX } from "@/lib/vero-logo"
 
 export function Footer() {
   const { t } = useLanguage()
@@ -33,9 +29,9 @@ export function Footer() {
       id="contact"
       ref={ref}
       data-footer
-      data-band
+      data-band="dark"
       tabIndex={-1}
-      className="dark bg-background px-gutter pt-8 pb-6 text-foreground outline-none"
+      className="paper dark border-t bg-background px-gutter pt-8 pb-6 text-foreground outline-none"
     >
       <div className="mx-auto flex max-w-420 flex-col">
         <h2 className="type-label text-muted-foreground">{t.footer.label}</h2>
@@ -44,7 +40,9 @@ export function Footer() {
             data-reveal
             className="flex flex-wrap items-center gap-x-6 gap-y-4"
           >
-            <p className="max-w-[34ch] text-lead">{t.footer.lead}</p>
+            <p className="max-w-[34ch] text-lead text-balance">
+              {t.footer.lead}
+            </p>
             <LinkButton
               href={`mailto:${LINKS.email}`}
               size="pill"
@@ -87,7 +85,6 @@ export function Footer() {
         </ul>
         <Separator />
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4 type-label text-muted-foreground">
-          <LiquidLogo />
           <span>{t.footer.credit}</span>
           <span>
             {t.header.city} / <Clock />
@@ -126,82 +123,13 @@ function CopyEmail() {
       <a
         ref={address}
         href={`mailto:${LINKS.email}`}
-        className="flex min-h-11 items-center border-b border-muted-foreground font-mono text-sm break-all transition-colors hover:text-emphasis"
+        className="flex min-h-11 items-center border-b border-muted-foreground text-sm break-all transition-colors hover:text-primary"
       >
         {LINKS.email}
       </a>
-      <Button variant="outline" size="pill-sm" onClick={copy}>
+      <Button variant="line" size="pill-sm" onClick={copy}>
         <span aria-live="polite">{t.footer[state]}</span>
       </Button>
     </div>
-  )
-}
-
-/** O logo do rodapé enche com o mesmo líquido da tela de loading. */
-function LiquidLogo() {
-  const ref = React.useRef<SVGSVGElement>(null)
-  const id = React.useId()
-
-  useGSAP(
-    () => {
-      if (reducedMotion()) return
-      const [back, front] = gsap.utils.toArray<SVGPathElement>(
-        "clipPath path",
-        ref.current
-      )
-      const draw = (progress: number, phase: number) => {
-        const level = 800 - progress * 830
-        const amp = 16 * (1 - progress)
-        front.setAttribute("d", wavePath(level, amp, phase))
-        back.setAttribute(
-          "d",
-          wavePath(level - 22 * (1 - progress), amp, phase + 0.6)
-        )
-      }
-      const state = { progress: 0 }
-      draw(0, 0)
-      gsap.to(state, {
-        progress: 1,
-        duration: 2.4,
-        ease: "power2.inOut",
-        onUpdate() {
-          draw(state.progress, this.time() * 3.4)
-        },
-        scrollTrigger: { trigger: ref.current, start: "top 98%", once: true },
-      })
-    },
-    { scope: ref }
-  )
-
-  return (
-    <>
-      <VeroLogo className="hidden w-18 text-emphasis motion-reduce:block" />
-      <svg
-        ref={ref}
-        viewBox={VERO_VIEWBOX}
-        aria-hidden="true"
-        className="w-18 motion-reduce:hidden"
-        fillRule="evenodd"
-      >
-        <defs>
-          {["back", "front"].map((name) => (
-            <clipPath key={name} id={id + name}>
-              <path d={wavePath(-60, 0, 0)} />
-            </clipPath>
-          ))}
-        </defs>
-        <path d={VERO_PATH} className="fill-card" />
-        <path
-          d={VERO_PATH}
-          clipPath={`url(#${id}back)`}
-          className="fill-primary"
-        />
-        <path
-          d={VERO_PATH}
-          clipPath={`url(#${id}front)`}
-          className="fill-emphasis"
-        />
-      </svg>
-    </>
   )
 }

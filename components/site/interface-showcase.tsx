@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CornerDownLeftIcon, TriangleAlertIcon } from "lucide-react"
+import { RotateCcwIcon } from "lucide-react"
 
 import { SplitText } from "@/components/motion/split-text"
-import { Topo } from "@/components/motion/topo"
 import { useLanguage } from "@/components/site/language"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -17,241 +16,404 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
-import {
   Item,
-  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item"
-import { Kbd } from "@/components/ui/kbd"
-import { Progress } from "@/components/ui/progress"
-import { Separator } from "@/components/ui/separator"
-import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Slider } from "@/components/ui/slider"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+  finePointer,
+  gsap,
+  reducedMotion,
+  ScrollTrigger,
+  useGSAP,
+} from "@/lib/motion/gsap"
 import { cn } from "@/lib/utils"
 
-/** Vitrine da Home: três mini-interfaces feitas com os componentes do site. */
+/** Vitrine da Home: três cards que tocam ao entrar na tela e de novo no botão. */
 export function InterfaceShowcase() {
   const { t } = useLanguage()
-  const cards = [
-    { label: t.showcase.notifications, demo: <Notifications /> },
-    { label: t.showcase.agents, demo: <Agents /> },
-    { label: t.showcase.tokens, demo: <Tokens /> },
-  ]
   return (
-    <section className="px-gutter py-section">
+    <section
+      data-band="light"
+      className="light paper-white bg-background px-gutter py-section text-foreground"
+    >
       <div className="mx-auto max-w-420">
-        <p data-reveal className="type-label text-muted-foreground">
-          {t.showcase.label}
-        </p>
         <SplitText
           text={t.showcase.statement}
-          className="mt-6 max-w-[24ch] type-statement"
+          className="max-w-[34ch] type-statement"
         />
-        <div className="mt-16 grid gap-4 sm:grid-cols-2 min-[60rem]:grid-cols-[1.2fr_1fr_0.95fr]">
-          {cards.map(({ label, demo }, i) => (
-            <article
-              key={i}
-              data-reveal
-              className={cn(
-                "relative isolate flex min-h-88 flex-col gap-6 overflow-clip rounded-4xl p-4 min-[60rem]:min-h-128 min-[60rem]:p-6",
-                i === 0 &&
-                  "bg-secondary text-secondary-foreground max-[60rem]:sm:col-span-2",
-                i === 1 && "dark bg-background text-foreground",
-                i === 2 && "border"
-              )}
-            >
-              {i === 1 && <Topo shape="dark" interactive={false} />}
-              <h3 className="flex justify-between gap-3 p-2 type-label">
-                <span aria-hidden="true">0{i + 1}</span>
-                {label}
-              </h3>
-              <div
-                inert
-                aria-hidden="true"
-                className="grid flex-1 place-items-center pb-4 *:w-full *:max-w-90"
-              >
-                {demo}
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-6 type-label text-muted-foreground">
-          {t.showcase.note}
+        <p
+          data-reveal
+          className="mt-6 max-w-216 text-lead leading-relaxed text-balance text-muted-foreground"
+        >
+          {t.showcase.sub}
         </p>
+        <div
+          data-reveal
+          className="mt-16 grid gap-3 rounded-4xl border bg-card p-2 sm:p-3 md:grid-cols-2 min-[60rem]:grid-cols-3 min-[84rem]:w-3/4"
+        >
+          <Notifications />
+          <Agent />
+          <Tokens />
+        </div>
       </div>
     </section>
   )
 }
 
-function Notifications() {
+/** Bandeja com o card e o botão de repetir. `play` roda ao entrar na tela. */
+function Demo({
+  title,
+  status,
+  children,
+  footer,
+  onPlay,
+  className,
+}: {
+  title: string
+  status: React.ReactNode
+  children: React.ReactNode
+  footer: React.ReactNode
+  onPlay: () => void
+  className?: string
+}) {
+  const { t } = useLanguage()
+  const ref = React.useRef<HTMLElement>(null)
+  const icon = React.useRef<SVGSVGElement>(null)
+  const play = React.useRef(onPlay)
+  React.useEffect(() => {
+    play.current = onPlay
+  })
+
+  useGSAP(
+    () => {
+      if (reducedMotion()) return
+      ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top 70%",
+        once: true,
+        onEnter: () => play.current(),
+      })
+    },
+    { scope: ref }
+  )
+
+  function replay() {
+    onPlay()
+    if (!reducedMotion())
+      gsap.fromTo(
+        icon.current,
+        { rotation: 0 },
+        { rotation: -360, duration: 0.6 }
+      )
+  }
+
   return (
-    <Card className="shadow-2xl shadow-foreground/20">
-      <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardAction>
-          <Badge>3 new</Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <Tabs defaultValue="all">
-          <TabsList variant="line">
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="mentions">Mentions</TabsTrigger>
-            <TabsTrigger value="data">
-              Data <Badge variant="secondary">2</Badge>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <ItemGroup>
-          <Item variant="muted" size="sm">
-            <ItemMedia variant="icon">
-              <TriangleAlertIcon />
+    <article
+      ref={ref}
+      className={cn(
+        "relative grid place-items-center rounded-3xl border bg-secondary px-3 py-17 sm:max-[60rem]:px-5 min-[60rem]:py-15",
+        className
+      )}
+    >
+      <Button
+        variant="outline"
+        size="icon-lg"
+        aria-label={`${t.showcase.replay}: ${title}`}
+        onClick={replay}
+        className="absolute top-3 right-3 size-11 rounded-full bg-popover text-muted-foreground"
+      >
+        <RotateCcwIcon ref={icon} />
+      </Button>
+      <Card className="w-full max-w-88 rounded-2xl bg-popover shadow-xl shadow-foreground/10 [--card-spacing:--spacing(5)]">
+        <CardHeader className="items-center">
+          <CardTitle className="text-[1.0625rem] font-semibold">
+            {title}
+          </CardTitle>
+          <CardAction className="row-span-1 self-center">{status}</CardAction>
+        </CardHeader>
+        <CardContent className="grid h-48 place-items-center">
+          {children}
+        </CardContent>
+        <CardContent className="flex min-h-11 items-end justify-between gap-4">
+          {footer}
+        </CardContent>
+      </Card>
+    </article>
+  )
+}
+
+function Status({ tone, children }: { tone: string; children: string }) {
+  return (
+    <Badge variant="secondary" className="h-7 gap-1.5 px-2.5 font-normal">
+      <span className={cn("size-2 rounded-full transition-colors", tone)} />
+      {children}
+    </Badge>
+  )
+}
+
+function Fact({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <p className="flex flex-col text-[0.8125rem] text-muted-foreground last:text-right">
+      {label}
+      <b className="text-[1.0625rem] leading-tight font-semibold text-foreground tabular-nums">
+        {children}
+      </b>
+    </p>
+  )
+}
+
+const AVATARS = [
+  ["!", "bg-foreground text-background text-base"],
+  ["AR", "bg-emphasis text-primary-foreground"],
+  ["JL", "bg-secondary text-secondary-foreground"],
+]
+
+function Notifications() {
+  const { t } = useLanguage()
+  const text = t.showcase.notifications
+  const [read, setRead] = React.useState(false)
+  const [round, setRound] = React.useState(0)
+  return (
+    <Demo
+      title={text.title}
+      onPlay={() => {
+        setRead(false)
+        setRound((n) => n + 1)
+      }}
+      status={
+        <Status tone={read ? "bg-input" : "bg-emphasis"}>
+          {read ? text.read : text.fresh}
+        </Status>
+      }
+      footer={
+        <Button
+          variant="secondary"
+          className="h-11 w-full rounded-xl hover:bg-foreground hover:text-background"
+          onClick={() => setRead(true)}
+        >
+          {text.button}
+        </Button>
+      }
+    >
+      <ItemGroup key={round} className="gap-0">
+        {text.items.map((item, i) => (
+          <Item
+            key={i}
+            size="sm"
+            className={cn(
+              "rounded-none px-0 py-2.5 transition-opacity not-first:border-t-border",
+              read && "opacity-55",
+              round > 0 &&
+                "motion-safe:animate-[notice-in_0.7s_cubic-bezier(.2,.9,.25,1.15)_backwards]"
+            )}
+            style={{ animationDelay: `${(2 - i) * 0.32 + 0.1}s` }}
+          >
+            <ItemMedia>
+              <Avatar className="size-10 after:hidden">
+                <AvatarFallback
+                  className={cn("text-xs font-semibold", AVATARS[i][1])}
+                >
+                  {AVATARS[i][0]}
+                </AvatarFallback>
+              </Avatar>
             </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Data warning</ItemTitle>
-              <ItemDescription>
-                3 assets missing rent roll · 2 min
+            <ItemContent className="gap-0">
+              <ItemTitle className="font-semibold">{item.title}</ItemTitle>
+              <ItemDescription className="text-[0.8125rem]">
+                {item.text}
               </ItemDescription>
             </ItemContent>
           </Item>
-          {[
-            ["AR", "A. Rocha", "Mentioned you in Scenario B · 12 min"],
-            ["JL", "J. Lima", "Shared Q3 strategy · 1 h"],
-          ].map(([initials, name, text]) => (
-            <Item key={initials} size="sm">
-              <ItemMedia>
-                <Avatar>
-                  <AvatarFallback>{initials}</AvatarFallback>
-                </Avatar>
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{name}</ItemTitle>
-                <ItemDescription>{text}</ItemDescription>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
-      </CardContent>
-    </Card>
+        ))}
+      </ItemGroup>
+    </Demo>
   )
 }
 
-const AGENTS = [
-  { name: "Valuation agent", text: "Analysing 12 assets…", progress: 68 },
-  { name: "Market scout", text: "Comparing 4 submarkets…", progress: 34 },
-  { name: "Report writer", text: "Summary ready" },
-]
+function Agent() {
+  const { t } = useLanguage()
+  const text = t.showcase.agent
+  const eyes = React.useRef<HTMLSpanElement>(null)
+  const tween = React.useRef<gsap.core.Tween | null>(null)
+  const [progress, setProgress] = React.useState(100)
+  const done = progress >= 100
 
-function Agents() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Agents</CardTitle>
-        <CardAction>
-          <Badge variant="ghost">
-            <span className="size-1.5 rounded-full bg-primary" />2 running
-          </Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ItemGroup>
-          {AGENTS.map(({ name, text, progress }, i) => (
-            <Item key={name} size="sm" className="bg-background">
-              <ItemMedia>
-                <Bot shape={i} />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{name}</ItemTitle>
-                <ItemDescription>{text}</ItemDescription>
-                {progress && <Progress value={progress} className="mt-1" />}
-              </ItemContent>
-              {!progress && (
-                <ItemActions>
-                  <Badge>Done</Badge>
-                </ItemActions>
-              )}
-            </Item>
-          ))}
-        </ItemGroup>
-        <InputGroup>
-          <InputGroupInput placeholder="Ask the agents…" />
-          <InputGroupAddon align="inline-end">
-            <Kbd>
-              <CornerDownLeftIcon />
-            </Kbd>
-          </InputGroupAddon>
-        </InputGroup>
-      </CardContent>
-    </Card>
-  )
-}
+  function play() {
+    tween.current?.kill()
+    const state = { value: 0 }
+    setProgress(0)
+    tween.current = gsap.to(state, {
+      value: 100,
+      duration: reducedMotion() ? 0 : 4.2,
+      ease: "power2.out",
+      onUpdate: () => setProgress(Math.round(state.value)),
+    })
+  }
 
-function Bot({ shape }: { shape: number }) {
+  // Os olhos seguem o mouse.
+  React.useEffect(() => {
+    if (reducedMotion() || !finePointer()) return
+    const look = (e: PointerEvent) => {
+      const box = eyes.current!.parentElement!.getBoundingClientRect()
+      const x = e.clientX - (box.left + box.width / 2)
+      const y = e.clientY - (box.top + box.height / 2)
+      const distance = Math.hypot(x, y) || 1
+      const reach = Math.min(distance / 14, 16)
+      eyes.current!.style.translate = `${(x / distance) * reach}px ${(y / distance) * reach}px`
+    }
+    document.addEventListener("pointermove", look, { passive: true })
+    return () => {
+      document.removeEventListener("pointermove", look)
+      tween.current?.kill()
+    }
+  }, [])
+
   return (
-    <span
-      className={cn(
-        "relative flex size-9 items-center justify-center gap-1.25 text-primary-foreground",
-        "before:absolute before:-top-1.5 before:h-2 before:w-0.75 before:rotate-14 before:rounded-full before:bg-inherit",
-        "*:h-1.75 *:w-1 *:rounded-full *:bg-current",
-        [
-          "rounded-[40%_40%_46%_46%] bg-primary",
-          "rounded-full bg-emphasis",
-          "rounded-lg bg-foreground",
-        ][shape]
-      )}
+    <Demo
+      title={text.title}
+      onPlay={play}
+      status={
+        <Status tone={done ? "bg-band" : "bg-emphasis"}>
+          {done ? text.done : text.running}
+        </Status>
+      }
+      footer={
+        <>
+          <Fact label={text.assets}>12</Fact>
+          <Fact label={text.progress}>{progress}%</Fact>
+        </>
+      }
     >
-      <i />
-      <i />
-    </span>
+      <div aria-hidden="true" className="relative size-42">
+        <svg
+          viewBox="0 0 200 200"
+          className="absolute inset-0 size-full -rotate-90 fill-none"
+          strokeWidth="7"
+        >
+          <circle cx="100" cy="100" r="96" className="stroke-secondary" />
+          <circle
+            cx="100"
+            cy="100"
+            r="96"
+            pathLength="100"
+            strokeLinecap="round"
+            strokeDasharray={`${progress} 200`}
+            className={cn("stroke-emphasis", !progress && "opacity-0")}
+          />
+        </svg>
+        <span className="absolute inset-4 grid place-items-center rounded-full bg-foreground">
+          <span
+            ref={eyes}
+            className={cn(
+              "flex transition-[translate,gap] duration-250 ease-out *:bg-background *:transition-[width,height,border-radius] *:duration-300 motion-safe:*:animate-[blink_4s_infinite]",
+              done
+                ? "gap-4.5 *:h-3.5 *:w-6 *:rounded-t-full"
+                : "gap-6 *:h-8 *:w-4 *:rounded-2xl"
+            )}
+          >
+            <i />
+            <i />
+          </span>
+        </span>
+      </div>
+    </Demo>
   )
 }
 
-const SWATCHES = [
-  ["primary", "bg-primary"],
-  ["emphasis", "bg-emphasis"],
-  ["foreground", "bg-foreground"],
-  ["background", "bg-background"],
-]
+const COLORS = [
+  ["black", "bg-foreground"],
+  ["orange", "bg-emphasis"],
+  ["blue", "bg-band"],
+  ["yellow", "bg-primary"],
+] as const
 
 function Tokens() {
+  const { t } = useLanguage()
+  const text = t.showcase.tokens
+  const [color, setColor] = React.useState<string>("black")
+  const [radius, setRadius] = React.useState(28)
+  const tween = React.useRef<gsap.core.Timeline | null>(null)
+  React.useEffect(() => () => void tween.current?.kill(), [])
+
+  function play() {
+    tween.current?.kill()
+    setColor("black")
+    if (reducedMotion()) return setRadius(28)
+    const state = { value: 0 }
+    const onUpdate = () => setRadius(Math.round(state.value))
+    tween.current = gsap
+      .timeline({ defaults: { ease: "power2.out", onUpdate } })
+      .to(state, { value: 80, duration: 1.1 })
+      .to(state, { value: 28, duration: 1 })
+  }
+
   return (
-    <Card className="shadow-2xl shadow-foreground/20">
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-4 gap-2">
-          {SWATCHES.map(([name, color]) => (
-            <div key={name} className="flex min-w-0 flex-col gap-1.5">
-              <span className={cn("aspect-square rounded-lg border", color)} />
-              <span className="truncate font-mono text-[0.625rem] text-muted-foreground">
-                {name}
-              </span>
-            </div>
+    <Demo
+      title={text.title}
+      onPlay={play}
+      className="max-[60rem]:md:col-span-2"
+      status={
+        <ToggleGroup
+          aria-label={text.color}
+          spacing={0}
+          className="-my-2 -mr-1.5"
+          value={[color]}
+          onValueChange={(v) => v[0] && setColor(v[0])}
+        >
+          {COLORS.map(([name, background]) => (
+            <ToggleGroupItem
+              key={name}
+              value={name}
+              aria-label={text[name]}
+              className="group/swatch h-11 w-7 min-w-0 px-0 hover:bg-transparent aria-pressed:bg-transparent"
+            >
+              <span
+                className={cn(
+                  "size-4 shrink-0 rounded-full ring-foreground ring-offset-2 ring-offset-popover transition-shadow group-aria-pressed/swatch:ring-[1.5px]",
+                  background
+                )}
+              />
+            </ToggleGroupItem>
           ))}
-        </div>
-        <Separator />
-        <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
-          radius
-          <span className="h-8 flex-1 rounded-lg border border-dashed border-foreground" />
-          lg
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="inverse">Inverse</Button>
-        </div>
-        <Separator />
-        <div className="flex items-center justify-between font-medium">
-          Dark mode
-          <Switch defaultChecked />
-        </div>
-      </CardContent>
-    </Card>
+        </ToggleGroup>
+      }
+      footer={
+        <>
+          <Fact label={text.radius}>{radius}</Fact>
+          <Slider
+            aria-label={text.radius}
+            min={0}
+            max={80}
+            value={radius}
+            onValueChange={(v) => {
+              tween.current?.kill()
+              setRadius(Number(v))
+            }}
+            className="mb-2 max-w-48 flex-1 *:py-2 **:data-[slot=slider-range]:bg-foreground **:data-[slot=slider-thumb]:size-5 **:data-[slot=slider-track]:h-1.5!"
+          />
+        </>
+      }
+    >
+      <div
+        aria-hidden="true"
+        style={{ borderRadius: radius }}
+        className={cn(
+          "size-40 transition-colors duration-300",
+          COLORS.find(([name]) => name === color)![1]
+        )}
+      />
+    </Demo>
   )
 }

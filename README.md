@@ -9,12 +9,12 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:3000. Páginas: `/`, `/work`, `/about` e `/design-system`.
+Abra http://localhost:3000. Páginas: `/` (com as seções `#work` e `#about`), `/work/radicant`, `/work/mozart` e `/design-system`.
 
 ## Mudar textos e cases
 
 - `content/site.ts`: todo o texto do site, em inglês e português
-- `content/projects.ts`: os cases Radicant e Mozart
+- `content/projects.ts`: os projetos; os que têm vídeo ganham página própria em `/work/<id>`
 - `public/photos` e `public/videos`: imagens e vídeos
 
 ## Mudar as cores
@@ -34,19 +34,15 @@ npm run theme -- --save meu-tema   # guarda o tema atual
 - `themes/`: temas guardados
 - `components/ui/`: componentes shadcn/ui
 - `components/site/`: cabeçalho, rodapé, lista de projetos e seções
-- `components/motion/` e `lib/motion/`: animações (GSAP e Lenis)
-- `styles/`: tipografia e estilos de animação
-- `fonts/`: Mona Sans e Brier
+- `components/motion/` e `lib/motion/`: animações (GSAP, Lenis e Matter.js nas peças soltas da Home)
+- `styles/`: tipografia, abertura da Home, texturas e estilos de animação
+- `fonts/`: Bricolage Grotesque, Archivo e Anton (licença aberta SIL OFL)
 - `components/design-system/`: a página do design system
 - `claude-plugin/`: o plugin que ensina este design system ao Claude
 
 ## Publicar
 
 Cada envio para a branch `main` atualiza o site no GitHub Pages (`.github/workflows/deploy.yml`). Na primeira vez, escolha **GitHub Actions** em Settings > Pages > Source.
-
-## Pendências
-
-- Confirmar que a licença da fonte Brier permite uso em site e distribuir o arquivo.
 
 ## Conferir
 

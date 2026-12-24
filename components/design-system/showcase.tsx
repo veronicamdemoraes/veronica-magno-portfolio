@@ -11,6 +11,7 @@ import {
   OctagonXIcon,
 } from "lucide-react"
 
+import { Asterisk } from "@/components/site/asterisk"
 import {
   Accordion,
   AccordionContent,
@@ -97,10 +98,11 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { GROUPS, toHex, type Mode, type Theme } from "@/lib/theme"
+import { GROUPS, toHex, toVars, type Mode, type Theme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
 
 const PROJECTS = [
-  ["Radicant", "Product design para fintech", "Fintech"],
+  ["Sustainable banking app", "Product design para fintech", "Fintech"],
   ["Mozart", "Plataforma interna de dados", "Dados"],
 ]
 
@@ -108,6 +110,14 @@ const SUBJECTS = [
   { label: "Escolha um assunto", value: null },
   { label: "Projeto", value: "projeto" },
   { label: "Vaga", value: "vaga" },
+]
+
+const BANDS = [
+  ["light", "Papel branco", "light"],
+  ["dark", "Preta", "dark"],
+  ["band", "De cor", "band"],
+  ["band-primary", "Principal", "band-primary"],
+  ["band-emphasis", "Destaque", "band-emphasis"],
 ]
 
 function Section({
@@ -135,12 +145,18 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
           className="flex flex-col gap-10 rounded-2xl border p-6 sm:p-10"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-semibold">Veronica Magno</span>
+            <span className="flex items-center text-xl font-medium tracking-tight">
+              Ver
+              <Asterisk className="ml-px size-3.5 text-emphasis" />
+            </span>
             <Badge variant="outline">Exemplo com as suas cores</Badge>
           </div>
           <div className="flex max-w-2xl flex-col items-start gap-5">
-            <p className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
-              Product designer making complex things simple.
+            <p className="type-statement">
+              From individual components to{" "}
+              <span className="text-emphasis">
+                complex product experiences.
+              </span>
             </p>
             <p className="text-lg text-muted-foreground">
               Produtos complexos, design systems e agentes de IA.
@@ -196,17 +212,44 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
           </ul>
         </Section>
 
+        <Section title="Faixas">
+          <p className="max-w-prose text-muted-foreground">
+            O site é feito de faixas de cor. Cada faixa troca as cores de tudo o
+            que está dentro dela.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            {BANDS.map(([name, label, band]) => (
+              <div
+                key={name}
+                className={cn(
+                  "flex flex-col items-start gap-4 rounded-2xl border bg-background p-5 text-foreground",
+                  band
+                )}
+                style={
+                  band === "light" || band === "dark"
+                    ? (toVars(theme, band) as React.CSSProperties)
+                    : undefined
+                }
+              >
+                <p className="type-title">{label}</p>
+                <p className="text-sm text-muted-foreground">Texto discreto</p>
+                <Button size="pill-sm" variant="line">
+                  Botão
+                </Button>
+              </div>
+            ))}
+          </div>
+        </Section>
+
         <Section title="Texto">
           <div className="flex flex-col gap-4">
-            <p className="type-display">
-              Título de{" "}
-              <span className="type-emphasis text-emphasis">página</span>
-            </p>
+            <p className="type-display">Título de página</p>
             <p className="type-statement">
-              Frase com <span className="type-emphasis">ênfase</span>
+              Título com <span className="text-emphasis">ênfase</span>
             </p>
             <p className="type-title">Título de card</p>
-            <p className="type-label text-muted-foreground">Rótulo em mono</p>
+            <p className="type-label text-muted-foreground">Rótulo</p>
+            <p className="type-condensed text-2xl">Etiqueta condensada</p>
             <p className="max-w-prose">
               Texto corrido, para contar o contexto, o problema e as decisões de
               cada projeto.
@@ -222,6 +265,7 @@ export function Showcase({ theme, mode }: { theme: Theme; mode: Mode }) {
             <Button>Principal</Button>
             <Button variant="secondary">Secundário</Button>
             <Button variant="outline">Contorno</Button>
+            <Button variant="line">Linha</Button>
             <Button variant="inverse">Inverso</Button>
             <Button variant="ghost">Discreto</Button>
             <Button variant="link">Link</Button>

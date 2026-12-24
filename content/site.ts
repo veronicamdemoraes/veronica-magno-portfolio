@@ -1,5 +1,6 @@
-// Todo o texto do site, em inglês e português. Veio do Portfólio V3.
-// Marcação nos títulos: **destaque**, _ênfase em Brier_, {pill:nome} e | para quebra no desktop.
+// Todo o texto do site, em inglês e português. Veio da versão final do portfólio.
+// Nos títulos, _palavra_ aparece na cor de ênfase.
+import { tidy } from "@/lib/tidy"
 
 export type Lang = "en" | "pt"
 
@@ -12,8 +13,6 @@ export const LINKS = {
 const en = {
   doc: {
     home: "Veronica Magno — Product Designer",
-    work: "Work — Veronica Magno",
-    about: "About — Veronica Magno",
   },
   skip: "Skip to content",
   nav: {
@@ -28,62 +27,130 @@ const en = {
     city: "Florianópolis",
     clockLabel: "Local time in Florianópolis",
   },
-  portfolioLabel: "Portfolio ’27 — pixels with purpose.",
-  home: {
-    title:
-      "Hi, I’m **Vero** {pill:logo}| a **product designer**| making complex things **simple.**",
-    sub: "I turn tangled problems into clear, friendly products. Big on systems, small on ego — from discovery to code.",
-    foot: "(01) UI/UX · Design engineering — Product — Systems",
+  hero: {
+    first: "Veronica",
+    last: "Magno.",
+    pill: "Pixels with purpose.",
+    bio: "UX/UI designer and design engineer. I turn tangled problems into clear, friendly products, from first sketch to code.",
+    playground: "Interface pieces: drag, throw or tap to use them",
+    generated: [
+      "design system",
+      "a11y check",
+      "variants",
+      "handoff",
+      "dark mode",
+      "empty state",
+      "research",
+      "prototype",
+      "spacing 16",
+      "on-brand",
+    ],
   },
   showcase: {
-    label: "(02) Interface showcase",
-    statement:
-      "I design complex products that feel _simple_ — from user discovery to components ready for _code._",
-    notifications: "Notification Center",
-    agents: "AI agents",
-    tokens: "Design system tokens",
-    note: "Interfaces rebuilt with this site’s own components and fictional data.",
+    statement: "From individual components to _complex product experiences._",
+    sub: "A collection of products, systems and experiences shaped by real user needs.",
+    replay: "Replay animation",
+    notifications: {
+      title: "Notifications",
+      fresh: "3 new",
+      read: "All read",
+      button: "Mark all as read",
+      items: [
+        {
+          title: "Data warning",
+          text: "3 assets missing rent roll",
+        },
+        {
+          title: "A. Rocha",
+          text: "Mentioned you in Scenario B",
+        },
+        {
+          title: "J. Lima",
+          text: "Shared the Q3 strategy",
+        },
+      ],
+    },
+    agent: {
+      title: "AI agents",
+      running: "Running",
+      done: "Done",
+      assets: "Assets",
+      progress: "Progress",
+    },
+    tokens: {
+      title: "Tokens",
+      radius: "Radius",
+      color: "Color",
+      black: "Black",
+      orange: "Orange",
+      blue: "Blue",
+      yellow: "Yellow",
+    },
   },
   work: {
-    title:
-      "Projects where I **shaped** {pill:topo}| **systems** and led {pill:ui}| the design from **concept**| **to launch.**",
-    foot: "(01) Selected projects — 2022–2023",
-    sectionLabel: "Projects",
+    title: "Selected projects",
+    sub: "I like making complex systems easy to use, getting the details right, and having fun along the way.",
     filtersLabel: "Filter work",
     status: "{n} projects · click to open",
     statusOne: "1 project · click to open",
     highlights: "Highlights",
-    viewImage: "View image",
+    year: "Year",
+    more: "Learn more",
+    note: "Projects at Optiml, 2025–2026. Screens rebuilt and anonymised, no client data. Optiml.com built by the LAUDO agency.",
     open: "Open",
     close: "Close",
   },
+  project: {
+    back: "All work",
+    summary: "The project",
+    type: "Type",
+    process: "Process",
+    next: "Next project",
+  },
   filters: {
     all: "All",
+    ai: "AI & Agents",
+    saas: "B2B SaaS",
     fintech: "Fintech",
     ds: "Design System",
+    docs: "Docs & Tooling",
+    web: "Websites",
   },
   about: {
-    title:
-      "Veronica is a **product designer,**| researcher and systems| thinker, based in {pill:portrait}| **Lisbon,** Portugal.",
-    foot: "(01) About — Journey — Skills",
-    heading: "About.",
-    cardLabel: "Veronica Magno · Product Designer",
-    cardTitle: "Let’s build products with real _magic_",
-    courses: "Courses",
-    bioLabel: "About me",
-    bio: "Veronica is a product designer who makes complex products feel simple: design systems, data-dense flows and AI agents, from first sketch to code.",
+    title: "About me",
+    hello: "Hi, you can call me Vero!",
+    intro: [
+      "I’m a designer, a curious mind and an explorer at heart. I just like making stuff!",
+      "I’ve been designing things for over 8 years and still love it. I enjoy the creative process, asking questions and, above all, finding simple answers to complex problems.",
+    ],
+    backgroundTitle: "Background",
+    background: [
+      "I studied Product Design and pursue a Master’s in Sustainability, and my path runs through social design and inclusivity. This experience shaped the way I approach design today, teaching me to think critically, connect different perspectives and look at problems within a broader context.",
+      "Throughout my career, I’ve worked across fintech, data platforms, educational systems and climate tech. What I love most about design is constantly learning, experimenting, bouncing ideas off others and having fun along the way.",
+    ],
+    journey: "Journey",
+    resume: "View my CV",
+    open: "Open to projects and roles in 2027",
+    philosophyTitle: "My philosophy",
+    philosophy: [
+      {
+        title: "Design is a team sport.",
+        text: "Great things happen when we exchange ideas, challenge perspectives and figure things out together.",
+      },
+      {
+        title: "Care about the little things.",
+        text: "From typography to interactions, how things feel matters just as much as how they work.",
+      },
+      {
+        title: "Make complexity feel simple.",
+        text: "Rethinking workflows, removing friction and making complex tasks easier to navigate.",
+      },
+    ],
     ctaLabel: "Got a project or a role?",
     ctaTitle: "Let’s talk",
-    journey: "Journey",
-    resume: "View my résumé",
-    open: "Open to projects and roles in 2027",
-    base: "Based in Portugal · now in Florianópolis, BR",
-    marquee: ["Design systems", "AI", "Product"],
   },
   skills: {
-    label: "(04) Skills",
     title: "Skills map",
-    tag: "[ Relationship diagram ]",
     hint: "Hover or focus a node to see its connections.",
     groups: {
       strategy: "Strategy & systems",
@@ -106,29 +173,48 @@ const en = {
     top: "Back to top",
     credit: "Designed and coded by Veronica Magno © 2027",
   },
-  loader: {
-    status: "Loading",
-    note: "Product designer — UI/UX, systems & AI",
-  },
   journey: [
     {
-      role: "Lead Product Designer (prev. Senior)",
+      role: "Lead Product Designer",
       org: "Optiml",
-      place: "Portugal, remote",
-      dates: "Jun 2024 – Jan 2027",
-    },
-    {
-      role: "Product Designer, freelance",
-      org: "Optiml",
-      place: "Remote",
-      dates: "Aug 2023 – Jun 2024",
+      place: "Zurich, remote",
+      dates: "Jun 2024 – Now",
     },
     {
       role: "UX/UI Designer",
       org: "radicant",
-      place:
-        "Set up the product’s design foundation at the start of the project",
-      dates: "",
+      place: "Lisbon, hybrid",
+      dates: "Nov 2022 – May 2023",
+    },
+    {
+      role: "Senior Experience Designer",
+      org: "Merkle DACH",
+      place: "Lisbon, on-site",
+      dates: "May 2022 – Nov 2022",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Atom6 Studio",
+      place: "Lisbon, remote",
+      dates: "Sep 2021 – Feb 2022",
+    },
+    {
+      role: "Art Director",
+      org: "Nohelmet",
+      place: "Florianópolis, remote",
+      dates: "Sep 2020 – Sep 2021",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Mídia Ninja",
+      place: "Florianópolis, freelance",
+      dates: "Aug 2020",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Lantec",
+      place: "Florianópolis, on-site",
+      dates: "Sep 2018 – Jul 2020",
     },
   ],
 }
@@ -138,8 +224,6 @@ export type Copy = typeof en
 const pt: Copy = {
   doc: {
     home: "Veronica Magno — Product Designer",
-    work: "Trabalhos — Veronica Magno",
-    about: "Sobre — Veronica Magno",
   },
   skip: "Pular para o conteúdo",
   nav: {
@@ -154,62 +238,131 @@ const pt: Copy = {
     city: "Florianópolis",
     clockLabel: "Hora local em Florianópolis",
   },
-  portfolioLabel: "Portfólio ’27 — pixels com propósito.",
-  home: {
-    title:
-      "Oi, eu sou a **Vero** {pill:logo}| **product designer**| que torna o complexo **simples.**",
-    sub: "Transformo problemas emaranhados em produtos claros e amigáveis. Muito sistema, pouco ego — da descoberta ao código.",
-    foot: "(01) UI/UX · Design engineering — Produto — Sistemas",
+  hero: {
+    first: "Veronica",
+    last: "Magno.",
+    pill: "Pixels com propósito.",
+    bio: "Designer UX/UI e design engineer. Transformo problemas emaranhados em produtos claros e amigáveis, do primeiro rascunho ao código.",
+    playground: "Peças de interface: arraste, jogue ou toque para usar",
+    generated: [
+      "design system",
+      "checagem a11y",
+      "variantes",
+      "handoff",
+      "modo escuro",
+      "estado vazio",
+      "pesquisa",
+      "protótipo",
+      "espaço 16",
+      "na marca",
+    ],
   },
   showcase: {
-    label: "(02) Vitrine de interfaces",
     statement:
-      "Desenho produtos complexos que parecem _simples_ — de descoberta com usuários a componentes prontos para _código._",
-    notifications: "Central de notificações",
-    agents: "Agentes de IA",
-    tokens: "Tokens do design system",
-    note: "Interfaces recriadas com os componentes deste site e dados fictícios.",
+      "De componentes individuais a _experiências complexas de produto._",
+    sub: "Uma coleção de produtos, sistemas e experiências moldados por necessidades reais de usuários.",
+    replay: "Repetir animação",
+    notifications: {
+      title: "Notificações",
+      fresh: "3 novas",
+      read: "Tudo lido",
+      button: "Marcar tudo como lido",
+      items: [
+        {
+          title: "Alerta de dados",
+          text: "3 imóveis sem dados de aluguel",
+        },
+        {
+          title: "A. Rocha",
+          text: "Mencionou você no Cenário B",
+        },
+        {
+          title: "J. Lima",
+          text: "Compartilhou a estratégia Q3",
+        },
+      ],
+    },
+    agent: {
+      title: "Agentes de IA",
+      running: "Rodando",
+      done: "Concluído",
+      assets: "Imóveis",
+      progress: "Progresso",
+    },
+    tokens: {
+      title: "Tokens",
+      radius: "Raio",
+      color: "Cor",
+      black: "Preto",
+      orange: "Laranja",
+      blue: "Azul",
+      yellow: "Amarelo",
+    },
   },
   work: {
-    title:
-      "Projetos em que **desenhei** {pill:topo}| **sistemas** e liderei {pill:ui}| o design, do **conceito**| **ao lançamento.**",
-    foot: "(01) Projetos selecionados — 2022–2023",
-    sectionLabel: "Projetos",
+    title: "Projetos selecionados",
+    sub: "Gosto de tornar sistemas complexos fáceis de usar, acertar nos detalhes e me divertir no caminho.",
     filtersLabel: "Filtrar trabalhos",
     status: "{n} projetos · clique para abrir",
     statusOne: "1 projeto · clique para abrir",
     highlights: "Destaques",
-    viewImage: "Ver imagem",
+    year: "Ano",
+    more: "Saiba mais",
+    note: "Projetos na Optiml, 2025–2026. Telas recriadas e anonimizadas, sem dados de clientes. Optiml.com desenvolvido pela agência LAUDO.",
     open: "Abrir",
     close: "Fechar",
   },
+  project: {
+    back: "Todos os trabalhos",
+    summary: "O projeto",
+    type: "Tipo",
+    process: "Processo",
+    next: "Próximo projeto",
+  },
   filters: {
     all: "Todos",
+    ai: "IA & Agentes",
+    saas: "SaaS B2B",
     fintech: "Fintech",
     ds: "Design System",
+    docs: "Docs & Ferramentas",
+    web: "Websites",
   },
   about: {
-    title:
-      "Veronica é **product designer,**| pesquisadora e pensadora| de sistemas, baseada em {pill:portrait}| **Lisboa,** Portugal.",
-    foot: "(01) Sobre — Trajetória — Competências",
-    heading: "Sobre.",
-    cardLabel: "Veronica Magno · Product Designer",
-    cardTitle: "Vamos criar produtos com _magia_ de verdade",
-    courses: "Cursos",
-    bioLabel: "Sobre",
-    bio: "Veronica é product designer e cria produtos complexos que parecem simples: design systems, fluxos densos em dados e agentes de IA, do primeiro rascunho ao código.",
+    title: "Sobre mim",
+    hello: "Oi, pode me chamar de Vero!",
+    intro: [
+      "Sou designer, uma mente curiosa e exploradora de coração. Eu simplesmente gosto de criar coisas!",
+      "Faço design há mais de 8 anos e continuo amando. Gosto do processo criativo, de fazer perguntas e, acima de tudo, de encontrar respostas simples para problemas complexos.",
+    ],
+    backgroundTitle: "Background",
+    background: [
+      "Estudei Design de Produto e faço mestrado em Sustentabilidade, e o meu caminho passa pelo design social e pela inclusão. Essa experiência moldou a forma como penso design hoje: me ensinou a ter pensamento crítico, conectar perspectivas diferentes e olhar os problemas dentro de um contexto mais amplo.",
+      "Ao longo da carreira, trabalhei com fintech, plataformas de dados, sistemas educacionais e climate tech. O que mais amo no design é aprender o tempo todo, experimentar, trocar ideias com outras pessoas e me divertir no caminho.",
+    ],
+    journey: "Trajetória",
+    resume: "Ver meu CV",
+    open: "Aberta a projetos e vagas em 2027",
+    philosophyTitle: "Minha filosofia",
+    philosophy: [
+      {
+        title: "Design é um esporte coletivo.",
+        text: "Coisas ótimas acontecem quando trocamos ideias, questionamos perspectivas e encontramos soluções juntos.",
+      },
+      {
+        title: "Cuidar dos pequenos detalhes.",
+        text: "Da tipografia às interações, a sensação que as coisas passam importa tanto quanto o funcionamento delas.",
+      },
+      {
+        title: "Fazer o complexo parecer simples.",
+        text: "Repensar fluxos de trabalho, remover atritos e tornar tarefas complexas mais fáceis de navegar.",
+      },
+    ],
     ctaLabel: "Tem um projeto ou uma vaga?",
     ctaTitle: "Fale comigo",
-    journey: "Trajetória",
-    resume: "Ver meu currículo",
-    open: "Aberta a projetos e vagas em 2027",
-    base: "Base em Portugal · agora em Florianópolis, BR",
-    marquee: ["Design systems", "IA", "Produto"],
   },
   skills: {
-    label: "(04) Competências",
     title: "Mapa de competências",
-    tag: "[ Diagrama de relações ]",
     hint: "Passe o mouse ou o foco num nó para ver as conexões.",
     groups: {
       strategy: "Estratégia & sistemas",
@@ -232,61 +385,53 @@ const pt: Copy = {
     top: "Voltar ao topo",
     credit: "Desenhado e programado por Veronica Magno © 2027",
   },
-  loader: {
-    status: "Carregando",
-    note: "Product designer — UI/UX, sistemas e IA",
-  },
   journey: [
     {
-      role: "Lead Product Designer (antes Senior)",
+      role: "Lead Product Designer",
       org: "Optiml",
-      place: "Portugal, remoto",
-      dates: "jun/2024 – jan/2027",
-    },
-    {
-      role: "Product Designer, freelancer",
-      org: "Optiml",
-      place: "Remoto",
-      dates: "ago/2023 – jun/2024",
+      place: "Zurique, remoto",
+      dates: "jun/2024 – atual",
     },
     {
       role: "UX/UI Designer",
       org: "radicant",
-      place: "Montou a fundação de design do produto no início do projeto",
-      dates: "",
+      place: "Lisboa, híbrido",
+      dates: "nov/2022 – mai/2023",
+    },
+    {
+      role: "Senior Experience Designer",
+      org: "Merkle DACH",
+      place: "Lisboa, presencial",
+      dates: "mai/2022 – nov/2022",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Atom6 Studio",
+      place: "Lisboa, remoto",
+      dates: "set/2021 – fev/2022",
+    },
+    {
+      role: "Art Director",
+      org: "Nohelmet",
+      place: "Florianópolis, remoto",
+      dates: "set/2020 – set/2021",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Mídia Ninja",
+      place: "Florianópolis, freelancer",
+      dates: "ago/2020",
+    },
+    {
+      role: "UX/UI Designer",
+      org: "Lantec",
+      place: "Florianópolis, presencial",
+      dates: "set/2018 – jul/2020",
     },
   ],
 }
 
-export const COPY: Record<Lang, Copy> = { en, pt }
-
-export const COURSES = [
-  {
-    title: "AI Design System",
-    school: "Memorisely",
-  },
-  {
-    title: "AI Coding for Design Engineering",
-    school: "Memorisely",
-  },
-  {
-    title: "Advanced Figma: Auto Layout to Tokens",
-    school: "Starter",
-  },
-  {
-    title: "UX Design Fundamentals",
-    school: "California Institute of the Arts",
-  },
-  {
-    title:
-      "Design Thinking for the Greater Good: Innovation in the Social Sector",
-    school: "",
-  },
-  {
-    title: "Ecodesign and Life Cycle Analysis",
-    school: "Politécnico de Leiria",
-  },
-]
+export const COPY: Record<Lang, Copy> = { en: tidy(en), pt: tidy(pt) }
 
 export const SKILLS = {
   center: {

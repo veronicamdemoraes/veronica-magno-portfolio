@@ -20,7 +20,12 @@
     "border": "oklch(0.922 0 0)",
     "input": "oklch(0.922 0 0)",
     "ring": "oklch(0.708 0 0)",
-    "emphasis": "oklch(0.556 0 0)"
+    "emphasis": "oklch(0.556 0 0)",
+    "emphasis-foreground": "oklch(1 0 0)",
+    "band": "#404040",
+    "band-foreground": "#fafafa",
+    "band-card": "#303030",
+    "band-muted": "#c4c4c4"
   },
   "dark": {
     "background": "oklch(0.145 0 0)",
@@ -41,6 +46,11 @@
     "border": "oklch(1 0 0 / 10%)",
     "input": "oklch(1 0 0 / 15%)",
     "ring": "oklch(0.556 0 0)",
-    "emphasis": "oklch(0.708 0 0)"
+    "emphasis": "oklch(0.708 0 0)",
+    "emphasis-foreground": "oklch(0.145 0 0)",
+    "band": "#404040",
+    "band-foreground": "#fafafa",
+    "band-card": "#303030",
+    "band-muted": "#c4c4c4"
   }
 }

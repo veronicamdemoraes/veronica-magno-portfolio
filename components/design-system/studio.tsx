@@ -36,6 +36,7 @@ import {
   GROUPS,
   PAIRS,
   PRESETS,
+  SHARED,
   toCss,
   toHex,
   toVars,
@@ -43,7 +44,7 @@ import {
   type Theme,
 } from "@/lib/theme"
 
-const STORE = "vero-design-system"
+const STORE = "vero-design-system-2"
 const names = Object.fromEntries(GROUPS.flatMap((g) => g.tokens))
 
 function restore(): Theme {
@@ -100,7 +101,14 @@ export function Studio({
   }
 
   const setToken = (token: string, value: string) =>
-    update({ ...theme, [mode]: { ...theme[mode], [token]: value } })
+    update({
+      ...theme,
+      [mode]: { ...theme[mode], [token]: value },
+      ...(SHARED.includes(token) && {
+        light: { ...theme.light, [token]: value },
+        dark: { ...theme.dark, [token]: value },
+      }),
+    })
 
   const tokens = theme[mode]
   const surface = tokens.background

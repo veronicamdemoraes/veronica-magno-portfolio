@@ -3,16 +3,22 @@
 @import "shadcn/tailwind.css";
 @import "../styles/type.css";
 @import "../styles/motion.css";
+@import "../styles/hero.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-mona);
-  --font-emphasis: var(--font-brier);
-  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-archivo);
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-bricolage);
+  --font-condensed: var(--font-anton);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-emphasis: var(--emphasis);
-  --color-topo: var(--topo);
+  --color-emphasis-foreground: var(--emphasis-foreground);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-card: var(--band-card);
+  --color-band-muted: var(--band-muted);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,34 +59,38 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: #f4f4ed;
-  --foreground: #282c20;
-  --card: #fafaf5;
-  --card-foreground: #282c20;
-  --popover: #fafaf5;
-  --popover-foreground: #282c20;
-  --primary: #d2ff00;
-  --primary-foreground: #282c20;
-  --secondary: #dde1d2;
-  --secondary-foreground: #282c20;
-  --muted: #e9ebe0;
-  --muted-foreground: #595c51;
-  --accent: #dde1d2;
-  --accent-foreground: #282c20;
-  --destructive: #c1121f;
-  --border: #c7c8c0;
-  --input: #c7c8c0;
-  --ring: #282c20;
-  --emphasis: #b2c73a;
-  /* linhas topográficas do fundo */
-  --topo: var(--secondary);
+:root,
+.light {
+  --background: #f9f7f5;
+  --foreground: #0e0e0e;
+  --card: #fdfcfa;
+  --card-foreground: #0e0e0e;
+  --popover: #ffffff;
+  --popover-foreground: #0e0e0e;
+  --primary: #f2bd2e;
+  --primary-foreground: #0e0e0e;
+  --secondary: #f1ede4;
+  --secondary-foreground: #0e0e0e;
+  --muted: #f1ede4;
+  --muted-foreground: #5f5a50;
+  --accent: #e9e3d6;
+  --accent-foreground: #0e0e0e;
+  --destructive: #b3261e;
+  --border: #e4dfd4;
+  --input: #cfc8ba;
+  --ring: #0e0e0e;
+  --emphasis: #f04e16;
+  --emphasis-foreground: #f3eadb;
+  --band: #2443c2;
+  --band-foreground: #f3eadb;
+  --band-card: #1b35a3;
+  --band-muted: #b8c2ee;
+  --radius: 0.625rem;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -92,26 +102,30 @@
 }
 
 .dark {
-  --background: #282c20;
-  --foreground: #f4f4ed;
-  --card: #343a26;
-  --card-foreground: #f4f4ed;
-  --popover: #343a26;
-  --popover-foreground: #f4f4ed;
-  --primary: #d2ff00;
-  --primary-foreground: #282c20;
-  --secondary: #434a35;
-  --secondary-foreground: #f4f4ed;
-  --muted: #3b422d;
-  --muted-foreground: #b4b8a5;
-  --accent: #434a35;
-  --accent-foreground: #f4f4ed;
-  --destructive: #ff8a80;
-  --border: #525648;
-  --input: #525648;
-  --ring: #b2c73a;
-  --emphasis: #b2c73a;
-  --topo: var(--card);
+  --background: #0e0e0e;
+  --foreground: #f3eadb;
+  --card: #1a1a1a;
+  --card-foreground: #f3eadb;
+  --popover: #1a1a1a;
+  --popover-foreground: #f3eadb;
+  --primary: #f2bd2e;
+  --primary-foreground: #0e0e0e;
+  --secondary: #262421;
+  --secondary-foreground: #f3eadb;
+  --muted: #262421;
+  --muted-foreground: #a8a091;
+  --accent: #2a2825;
+  --accent-foreground: #f3eadb;
+  --destructive: #ff8a70;
+  --border: #33312f;
+  --input: #4a4743;
+  --ring: #f2bd2e;
+  --emphasis: #f04e16;
+  --emphasis-foreground: #f3eadb;
+  --band: #2443c2;
+  --band-foreground: #f3eadb;
+  --band-card: #1b35a3;
+  --band-muted: #b8c2ee;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -127,6 +141,44 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Faixas de cor: uma seção com uma destas classes troca os tokens de tudo o que está dentro.
+   Preto = .dark, papel branco = .light. */
+.band {
+  --background: var(--band);
+  --foreground: var(--band-foreground);
+  --card: var(--band-card);
+  --card-foreground: var(--band-foreground);
+  --popover: var(--band-card);
+  --popover-foreground: var(--band-foreground);
+  --secondary: var(--band-card);
+  --secondary-foreground: var(--band-foreground);
+  --muted: var(--band-card);
+  --muted-foreground: var(--band-muted);
+  --accent: var(--band-card);
+  --accent-foreground: var(--band-foreground);
+  --border: color-mix(in srgb, var(--band-foreground) 22%, var(--band));
+  --input: color-mix(in srgb, var(--band-foreground) 45%, var(--band));
+  --ring: var(--primary);
+}
+.band-primary {
+  --background: var(--primary);
+  --foreground: var(--primary-foreground);
+  --card: var(--primary);
+  --card-foreground: var(--primary-foreground);
+  --muted-foreground: var(--primary-foreground);
+  --border: color-mix(in srgb, var(--primary-foreground) 20%, var(--primary));
+  --ring: var(--primary-foreground);
+}
+.band-emphasis {
+  --background: var(--emphasis);
+  --foreground: var(--emphasis-foreground);
+  --card: var(--emphasis);
+  --card-foreground: var(--emphasis-foreground);
+  --muted-foreground: var(--emphasis-foreground);
+  --border: color-mix(in srgb, var(--emphasis-foreground) 22%, var(--emphasis));
+  --ring: var(--emphasis-foreground);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -136,5 +188,41 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Texturas: papel amassado nas faixas e grão de impressão na página. */
+@layer components {
+  .paper {
+    background-image: url("../styles/tex/paper.jpg");
+    background-size: 1024px auto;
+    background-blend-mode: soft-light;
+  }
+  /* No branco, o filtro #paper-white guarda só o relevo do papel. */
+  .paper-white {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .paper-white::before {
+    content: "";
+    position: absolute;
+    inset: -8rem;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../styles/tex/paper.jpg") center / 1024px auto;
+    filter: url(#paper-white);
+    opacity: 0.65;
+  }
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    background: url("../styles/tex/grain.webp") repeat;
+    background-size: 192px;
+    mix-blend-mode: soft-light;
+    opacity: 0.34;
   }
 }

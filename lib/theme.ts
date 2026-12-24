@@ -21,6 +21,16 @@ export const GROUPS: { title: string; tokens: [string, string][] }[] = [
       ["background", "Fundo da página"],
       ["foreground", "Texto principal"],
       ["emphasis", "Palavras em destaque"],
+      ["emphasis-foreground", "Texto sobre o destaque"],
+    ],
+  },
+  {
+    title: "Faixa de cor",
+    tokens: [
+      ["band", "Fundo da faixa"],
+      ["band-foreground", "Texto da faixa"],
+      ["band-card", "Cards na faixa"],
+      ["band-muted", "Texto discreto na faixa"],
     ],
   },
   {
@@ -54,6 +64,18 @@ export const GROUPS: { title: string; tokens: [string, string][] }[] = [
   },
 ]
 
+/** Cores da marca que valem no claro e no escuro ao mesmo tempo: o site mistura faixas dos dois. */
+export const SHARED = [
+  "primary",
+  "primary-foreground",
+  "emphasis",
+  "emphasis-foreground",
+  "band",
+  "band-foreground",
+  "band-card",
+  "band-muted",
+]
+
 /** Pares texto/fundo que precisam de contraste 4,5:1 (WCAG AA). */
 export const PAIRS: [text: string, surface: string][] = [
   ["primary-foreground", "primary"],
@@ -65,6 +87,8 @@ export const PAIRS: [text: string, surface: string][] = [
   ["muted-foreground", "muted"],
   ["accent-foreground", "accent"],
   ["destructive", "background"],
+  ["band-foreground", "band"],
+  ["band-muted", "band"],
 ]
 
 type RGBA = [number, number, number, number]

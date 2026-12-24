@@ -15,10 +15,11 @@ const KEYS = [
   "popover-foreground", "primary", "primary-foreground", "secondary",
   "secondary-foreground", "muted", "muted-foreground", "accent",
   "accent-foreground", "destructive", "border", "input", "ring", "emphasis",
+  "emphasis-foreground", "band", "band-foreground", "band-card", "band-muted",
 ]
 const VALUE = /^(#[0-9a-f]{3,8}|(oklch|rgb|rgba|hsl|hsla)\([\d.,%\s/a-z-]+\))$/i
 const block = (css, sel) => {
-  const start = css.search(new RegExp(`^\\s*${sel.replace(".", "\\.")}\\s*\\{`, "m"))
+  const start = css.search(new RegExp(`^\\s*${sel.replace(".", "\\.")}(,\\s*\\.light)?\\s*\\{`, "m"))
   if (start < 0) return null
   const open = css.indexOf("{", start)
   return { open: open + 1, close: css.indexOf("}", open) }

@@ -1,10 +1,5 @@
-import { InterfaceShowcase } from "@/components/site/interface-showcase"
-import { PageShell } from "@/components/site/page-shell"
+import { Home } from "@/components/site/home"
 
 export default function HomePage() {
-  return (
-    <PageShell page="home">
-      <InterfaceShowcase />
-    </PageShell>
-  )
+  return <Home />
 }

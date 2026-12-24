@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { SplitText } from "@/components/motion/split-text"
-import { Topo } from "@/components/motion/topo"
 import { useLanguage } from "@/components/site/language"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -21,16 +20,12 @@ const EDGES = [
 export function SkillsMap() {
   const { t } = useLanguage()
   return (
-    <section className="relative isolate overflow-clip px-gutter py-section">
-      <Topo />
+    <section
+      data-band="light"
+      className="light paper-white bg-background px-gutter py-section text-foreground"
+    >
       <div className="mx-auto max-w-420">
-        <p data-reveal className="type-label text-muted-foreground">
-          {t.skills.label}
-        </p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <SplitText text={t.skills.title} className="type-statement" />
-          <p className="type-label text-muted-foreground">{t.skills.tag}</p>
-        </div>
+        <SplitText text={t.skills.title} className="type-statement" />
         <Diagram />
         <p className="mt-6 hidden type-label text-muted-foreground lg:block">
           {t.skills.hint}
@@ -100,7 +95,7 @@ function Diagram() {
       onBlur={(e) =>
         !e.currentTarget.contains(e.relatedTarget) && setActive(null)
       }
-      className="mt-12 hidden rounded-4xl border bg-background px-8 py-12 lg:block"
+      className="mt-12 hidden rounded-4xl border bg-card px-8 py-12 lg:block"
     >
       <div className="relative h-[clamp(28rem,38vw,36rem)]">
         <svg
@@ -139,7 +134,7 @@ function Diagram() {
                   ? "inverse"
                   : lit
                     ? "default"
-                    : "outline"
+                    : "line"
               }
               onPointerEnter={() => setActive(node.id)}
               onFocus={() => setActive(node.id)}
@@ -154,6 +149,8 @@ function Diagram() {
               }
               className={cn(
                 "skill-node absolute",
+                !core && !active && "border-muted-foreground/60 bg-card",
+                active && !lit && "bg-card",
                 core && "z-1",
                 active && !lit && active !== node.id && "opacity-50"
               )}
@@ -187,7 +184,7 @@ function SkillGroups() {
                 <li key={node.id}>
                   <Badge
                     variant="outline"
-                    className="h-9 bg-background px-4 type-label"
+                    className="h-9 bg-card px-4 type-label"
                   >
                     {node.label}
                   </Badge>

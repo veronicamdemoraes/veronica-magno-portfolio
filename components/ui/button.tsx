@@ -18,6 +18,7 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         inverse:
           "bg-foreground text-background hover:bg-primary hover:text-primary-foreground",
+        line: "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
         link: "text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground",
       },
       size: {
@@ -26,9 +27,9 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        pill: "h-12 gap-3 rounded-full px-6 font-mono text-xs tracking-wider uppercase",
+        pill: "h-12 gap-3 rounded-full px-6 type-label text-xs leading-none font-medium",
         "pill-sm":
-          "h-11 gap-2 rounded-full px-4 font-mono text-xs tracking-wider uppercase",
+          "h-11 gap-2 rounded-full px-4 type-label text-xs leading-none font-medium",
         icon: "size-8",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",

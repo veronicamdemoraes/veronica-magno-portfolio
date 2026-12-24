@@ -28,6 +28,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const bar = React.useRef<HTMLDivElement>(null)
   const exit = React.useRef<gsap.core.Timeline | null>(null)
   const firstPage = React.useRef(true)
+  const pendingHash = React.useRef("")
 
   React.useEffect(() => {
     if (reducedMotion() || !finePointer()) return
@@ -52,18 +53,44 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  // Chegada na página nova: volta ao topo, devolve o rodapé e apaga a linha.
+  /** Rola até uma seção (ou até o topo) e leva o foco para o título dela. */
+  const scrollToId = React.useCallback((id: string, smooth: boolean) => {
+    const section = id ? document.getElementById(id) : null
+    const y = section
+      ? Math.round(section.getBoundingClientRect().top + window.scrollY)
+      : 0
+    if (lenis.current) {
+      lenis.current.resize()
+      lenis.current.scrollTo(
+        y,
+        smooth ? { duration: 1.3 } : { immediate: true, force: true }
+      )
+    } else {
+      const behavior = smooth && !reducedMotion() ? "smooth" : "instant"
+      window.scrollTo({ top: y, behavior })
+    }
+    const title = section
+      ? section.querySelector<HTMLElement>("h2")
+      : document.querySelector<HTMLElement>("main h1")
+    title?.focus({ preventScroll: true })
+  }, [])
+
+  // Chegada na página nova: vai ao topo ou à seção pedida, devolve o rodapé e apaga a linha.
   React.useEffect(() => {
     if (firstPage.current) {
       firstPage.current = false
-      return
+      const id = location.hash.slice(1)
+      if (!id) return
+      const go = () => scrollToId(id, false)
+      if (isLoading()) return onIntro(() => setTimeout(go, 60))
+      const timer = setTimeout(go, 60)
+      return () => clearTimeout(timer)
     }
     exit.current?.kill()
     exit.current = null
-    lenis.current?.resize()
-    if (lenis.current)
-      lenis.current.scrollTo(0, { immediate: true, force: true })
-    else window.scrollTo({ top: 0, behavior: "instant" })
+    const id = pendingHash.current || location.hash.slice(1)
+    pendingHash.current = ""
+    scrollToId(id, false)
     gsap.to("[data-footer]", {
       opacity: 1,
       y: 0,
@@ -76,26 +103,31 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       delay: 0.1,
       onComplete: () => void gsap.set(bar.current, { scaleX: 0 }),
     })
-    document
-      .querySelector<HTMLElement>("main h1")
-      ?.focus({ preventScroll: true })
-    const refresh = setTimeout(() => ScrollTrigger.refresh(), 60)
+    // A Home muda de altura ao reaparecer: confere a posição de novo.
+    const refresh = setTimeout(() => {
+      ScrollTrigger.refresh()
+      if (id) scrollToId(id, false)
+    }, 160)
     return () => clearTimeout(refresh)
-  }, [pathname])
+  }, [pathname, scrollToId])
 
   const toTop = React.useCallback(() => {
-    if (lenis.current) lenis.current.scrollTo(0, { duration: 1.4 })
-    else
-      window.scrollTo({
-        top: 0,
-        behavior: reducedMotion() ? "instant" : "smooth",
-      })
-  }, [])
+    history.replaceState(null, "", location.pathname)
+    scrollToId("", true)
+  }, [scrollToId])
 
   const navigate = React.useCallback(
     (href: string) => {
-      if (href === pathname) return toTop()
-      const go = () => router.push(href, { scroll: false })
+      const [path, id = ""] = href.split("#")
+      if ((path || "/") === pathname) {
+        if (!id) return toTop()
+        history.pushState(null, "", `#${id}`)
+        return scrollToId(id, true)
+      }
+      const go = () => {
+        pendingHash.current = id
+        router.push(href, { scroll: false })
+      }
       const page = document.querySelector<HTMLElement>("main")
       if (!page || isLoading()) return go()
       exit.current?.kill()
@@ -111,28 +143,14 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         { scaleX: 0, opacity: 1 },
         { scaleX: 1, duration: 0.6, ease: "expo.inOut" }
       )
-      const words = page.querySelectorAll("h1 .word-in")
-      if (window.scrollY < window.innerHeight * 0.6 && words.length) {
-        tl.to(words, {
-          yPercent: -135,
-          duration: 0.48,
-          ease: "power3.in",
-          stagger: Math.min(0.028, 0.2 / words.length),
-        }).to(
-          "[data-intro-item], main > section:not(:first-child), [data-footer]",
-          { opacity: 0, y: -20, duration: 0.38, ease: "power2.in" },
-          0
-        )
-      } else {
-        tl.to([page, "[data-footer]"], {
-          opacity: 0,
-          y: -16,
-          duration: 0.42,
-          ease: "power2.in",
-        })
-      }
+      tl.to([page, "[data-footer]"], {
+        opacity: 0,
+        y: -16,
+        duration: 0.42,
+        ease: "power2.in",
+      })
     },
-    [pathname, router, toTop]
+    [pathname, router, scrollToId, toTop]
   )
 
   const value = React.useMemo(() => ({ navigate, toTop }), [navigate, toTop])
@@ -144,7 +162,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       <div
         ref={bar}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-60 h-0.5 origin-left scale-x-0 bg-primary"
+        className="pointer-events-none fixed inset-x-0 top-0 z-60 h-0.5 origin-left scale-x-0 bg-emphasis"
       />
       <Cursor />
     </Context.Provider>

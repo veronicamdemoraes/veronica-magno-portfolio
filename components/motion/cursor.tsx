@@ -24,11 +24,11 @@ export function Cursor() {
     function read() {
       const labelled = target?.closest<HTMLElement>("[data-cursor]")
       const text = labelled === html ? undefined : labelled?.dataset.cursor
-      cursor.classList.toggle("dark", !!target?.closest(".dark"))
+      cursor.classList.toggle("dark", !!target?.closest(".dark, .band"))
       if (text) label.current!.textContent = text
       cursor.dataset.state = text
         ? "label"
-        : target?.closest("a, button, [role=button], label")
+        : target?.closest("a, button, [role=button], label, .piece")
           ? "hover"
           : ""
     }

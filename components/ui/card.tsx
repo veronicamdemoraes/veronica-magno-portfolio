@@ -18,7 +18,7 @@ function Card({
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         "data-[size=lg]:rounded-4xl data-[size=lg]:text-base data-[size=lg]:[--card-spacing:--spacing(6)] lg:data-[size=lg]:[--card-spacing:--spacing(8)]",
-        "data-[variant=glass]:bg-background/60 data-[variant=glass]:backdrop-blur-lg data-[variant=plain]:bg-background data-[variant=plain]:text-foreground data-[variant=primary]:bg-primary data-[variant=primary]:text-primary-foreground data-[variant=primary]:ring-0 data-[variant=secondary]:bg-secondary data-[variant=secondary]:text-secondary-foreground data-[variant=secondary]:ring-0",
+        "data-[variant=glass]:bg-primary-foreground/60 data-[variant=glass]:backdrop-blur-lg data-[variant=plain]:bg-background data-[variant=plain]:text-foreground data-[variant=primary]:bg-primary data-[variant=primary]:text-primary-foreground data-[variant=primary]:ring-0 data-[variant=secondary]:bg-secondary data-[variant=secondary]:text-secondary-foreground data-[variant=secondary]:ring-0",
         className
       )}
       {...props}

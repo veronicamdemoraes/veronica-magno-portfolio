@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
 
 import "./globals.css"
@@ -8,22 +7,24 @@ import { COPY } from "@/content/site"
 import { LOADER_SCRIPT } from "@/lib/motion/loader-state"
 import { cn } from "@/lib/utils"
 
-const mona = localFont({
-  src: "../fonts/MonaSans.woff2",
-  variable: "--font-mona",
-  weight: "200 900",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+const archivo = localFont({
+  src: "../fonts/Archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 })
 
-const brier = localFont({
-  src: "../fonts/Brier-Bold.otf",
-  variable: "--font-brier",
-  weight: "700",
+const bricolage = localFont({
+  src: "../fonts/BricolageGrotesque.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
 })
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+const anton = localFont({
+  src: "../fonts/Anton.woff2",
+  variable: "--font-anton",
+  weight: "400",
 })
 
 export const metadata: Metadata = {
@@ -43,9 +44,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "font-sans antialiased",
-        mona.variable,
-        brier.variable,
-        geistMono.variable
+        archivo.variable,
+        bricolage.variable,
+        anton.variable
       )}
     >
       <head>
