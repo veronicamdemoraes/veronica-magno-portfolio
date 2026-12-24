@@ -1,9 +1,10 @@
-import { VERO_PATH, VERO_VIEWBOX } from "@/lib/vero-logo"
+import { VERO_LETTERS, VERO_O, VERO_VIEWBOX } from "@/lib/vero-logo"
 
 export function VeroLogo(props: React.ComponentProps<"svg">) {
   return (
     <svg viewBox={VERO_VIEWBOX} aria-hidden="true" focusable="false" {...props}>
-      <path fill="currentColor" fillRule="evenodd" d={VERO_PATH} />
+      <path fill="currentColor" fillRule="evenodd" d={VERO_LETTERS} />
+      <path className="fill-emphasis" fillRule="evenodd" d={VERO_O} />
     </svg>
   )
 }

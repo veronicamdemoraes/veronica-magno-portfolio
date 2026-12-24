@@ -4,10 +4,10 @@ import * as React from "react"
 import { usePathname } from "next/navigation"
 
 import { TransitionLink } from "@/components/motion/motion-provider"
-import { Asterisk } from "@/components/site/asterisk"
 import { Clock } from "@/components/site/clock"
 import { useLanguage } from "@/components/site/language"
 import { LinkButton } from "@/components/site/link-button"
+import { VeroLogo } from "@/components/site/vero-logo"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { Lang } from "@/content/site"
 import { cn } from "@/lib/utils"
@@ -25,10 +25,9 @@ export function Header() {
       <TransitionLink
         href="/"
         aria-label={t.nav.homeLabel}
-        className="flex min-h-11 items-center text-lg leading-none font-medium tracking-tight sm:text-xl"
+        className="flex min-h-11 items-center"
       >
-        Ver
-        <Asterisk className="ml-[0.06em] size-[0.72em] translate-y-[0.05em] text-emphasis" />
+        <VeroLogo className="h-7.5 w-auto md:h-10" />
       </TransitionLink>
       <div className="flex items-center gap-4">
         <p className="hidden gap-2 type-label font-medium xl:flex">
