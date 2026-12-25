@@ -214,7 +214,10 @@ function ProjectPanel({ project }: { project: Project }) {
       <div
         className={cn(
           "grid gap-4 [--media:clamp(18rem,calc(100svh-15rem),42rem)]",
-          video && "min-[60rem]:grid-cols-[auto_minmax(18rem,1fr)]",
+          video &&
+            (project.wide
+              ? "min-[72rem]:grid-cols-[minmax(0,1.6fr)_minmax(20rem,1fr)]"
+              : "min-[60rem]:grid-cols-[auto_minmax(18rem,1fr)]"),
           preview && "min-[60rem]:grid-cols-[7fr_5fr]"
         )}
       >
@@ -225,7 +228,12 @@ function ProjectPanel({ project }: { project: Project }) {
             aria-hidden="true"
             data-part
             data-cursor={t.work.more}
-            className="relative block aspect-square overflow-hidden rounded-4xl min-[60rem]:h-full min-[60rem]:min-h-(--media) min-[60rem]:w-(--media)"
+            className={cn(
+              "relative block overflow-hidden rounded-4xl",
+              project.wide
+                ? "aspect-video self-start"
+                : "aspect-square min-[60rem]:h-full min-[60rem]:min-h-(--media) min-[60rem]:w-(--media)"
+            )}
           >
             <video
               src={asset(video)}

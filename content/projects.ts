@@ -10,7 +10,7 @@ export type ProjectTag = "ai" | "saas" | "fintech" | "app" | "ds" | "web"
 export type HighlightIcon =
   "route" | "fileDatabase" | "layers" | "target" | "eye" | "sparkles"
 
-export type PreviewName = "tokens" | "portfolio" | "website"
+export type PreviewName = "portfolio" | "website"
 
 export type ProjectText = {
   name: string
@@ -28,6 +28,8 @@ export type Project = {
   year?: string
   video?: string
   poster?: string
+  /** Vídeo em 16:9. Sem isto, é quadrado. */
+  wide?: boolean
   preview?: PreviewName
   /** Legenda da prévia só com o nome, sem categorias nem ano. */
   plainCaption?: boolean
@@ -98,7 +100,9 @@ export const PROJECTS: Project[] = tidy<Project[]>([
     id: "rebrand",
     tags: ["ds", "ai"],
     year: "2024–2026",
-    preview: "tokens",
+    video: "/videos/ds-documentation.mp4",
+    poster: "/videos/ds-documentation-poster.jpg",
+    wide: true,
     plainCaption: true,
     en: {
       name: "Building a design system and making it AI-ready",

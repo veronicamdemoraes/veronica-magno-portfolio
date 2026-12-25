@@ -665,64 +665,7 @@ export const CASES: Record<string, Case> = tidy<Record<string, Case>>({
             {
               type: "flow",
               name: "build-a-screen",
-              description: "Builds a working screen from a description.",
-              asks: {
-                label: "Someone says",
-                text: "Build a settings page for notification preferences.",
-              },
-              reads: {
-                label: "Reads",
-                items: [
-                  {
-                    name: "Component rules",
-                  },
-                  {
-                    name: "Design tokens",
-                  },
-                  {
-                    name: "Content guidelines",
-                    note: "when needed",
-                  },
-                  {
-                    name: "Icon library",
-                    note: "when needed",
-                  },
-                  {
-                    name: "Screen checks",
-                  },
-                  {
-                    name: "Product libraries",
-                  },
-                  {
-                    name: "Your project",
-                  },
-                ],
-              },
-              steps: [
-                {
-                  who: "You",
-                  text: "Describe the screen and which product it is for.",
-                },
-                {
-                  who: "Claude",
-                  text: "Plans the layout from existing patterns, before any styling.",
-                },
-                {
-                  who: "Claude",
-                  text: "Builds it with real components and tokens, noting why each token was chosen.",
-                },
-                {
-                  who: "Check",
-                  text: "Runs the screen checks. Claude fixes what they flag.",
-                },
-              ],
-              loop: "Fix and check again",
-              result: "A working prototype that already follows the system.",
-            },
-            {
-              type: "flow",
-              name: "build-a-screen",
-              description: "The same skill, for a flow with several steps.",
+              description: "Builds working screens from a description.",
               asks: {
                 label: "Someone says",
                 text: "Build an asset onboarding steps page.",
@@ -822,10 +765,12 @@ export const CASES: Record<string, Case> = tidy<Record<string, Case>>({
                 {
                   title: "Old to new",
                   text: "The mapping that guided the switch from the previous styles.",
+                  media: "/photos/design-system/old-to-new.webp",
                 },
                 {
                   title: "Documentation",
                   text: "What each part is for and when to use it, written for people and AI tools.",
+                  media: "/videos/ds-documentation.mp4",
                 },
               ],
             },
@@ -964,64 +909,7 @@ export const CASES: Record<string, Case> = tidy<Record<string, Case>>({
               type: "flow",
               name: "build-a-screen",
               description:
-                "Constrói uma tela funcional a partir de uma descrição.",
-              asks: {
-                label: "Alguém diz",
-                text: "Crie uma página de configurações para as preferências de notificação.",
-              },
-              reads: {
-                label: "Consulta",
-                items: [
-                  {
-                    name: "Regras dos componentes",
-                  },
-                  {
-                    name: "Design tokens",
-                  },
-                  {
-                    name: "Diretrizes de conteúdo",
-                    note: "quando preciso",
-                  },
-                  {
-                    name: "Biblioteca de ícones",
-                    note: "quando preciso",
-                  },
-                  {
-                    name: "Verificações de tela",
-                  },
-                  {
-                    name: "Bibliotecas do produto",
-                  },
-                  {
-                    name: "O seu projeto",
-                  },
-                ],
-              },
-              steps: [
-                {
-                  who: "Você",
-                  text: "Descreve a tela e diz para qual produto ela é.",
-                },
-                {
-                  who: "Claude",
-                  text: "Planeja o layout a partir de padrões existentes, antes de qualquer estilo.",
-                },
-                {
-                  who: "Claude",
-                  text: "Constrói com componentes e tokens reais, anotando por que escolheu cada token.",
-                },
-                {
-                  who: "Verificação",
-                  text: "Roda as verificações de tela. O Claude corrige o que elas apontam.",
-                },
-              ],
-              loop: "Corrige e confere de novo",
-              result: "Um protótipo funcional que já segue o sistema.",
-            },
-            {
-              type: "flow",
-              name: "build-a-screen",
-              description: "A mesma skill, para um fluxo com várias etapas.",
+                "Constrói telas funcionais a partir de uma descrição.",
               asks: {
                 label: "Alguém diz",
                 text: "Crie uma página com as etapas de onboarding de um ativo.",
@@ -1122,10 +1010,12 @@ export const CASES: Record<string, Case> = tidy<Record<string, Case>>({
                 {
                   title: "Do antigo para o novo",
                   text: "O mapeamento que guiou a troca dos estilos anteriores.",
+                  media: "/photos/design-system/old-to-new.webp",
                 },
                 {
                   title: "Documentação",
                   text: "Para que serve cada peça e quando usar, escrito para pessoas e ferramentas de IA.",
+                  media: "/videos/ds-documentation.mp4",
                 },
               ],
             },

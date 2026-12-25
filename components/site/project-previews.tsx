@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import { Separator } from "@/components/ui/separator"
-import { Switch } from "@/components/ui/switch"
 import type { PreviewName } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
@@ -17,48 +15,6 @@ export function ProjectPreview({ name }: { name: PreviewName }) {
     >
       <Preview />
     </div>
-  )
-}
-
-const SWATCHES = [
-  ["primary", "bg-primary"],
-  ["emphasis", "bg-emphasis"],
-  ["foreground", "bg-foreground"],
-  ["band", "bg-band"],
-]
-
-function Tokens() {
-  return (
-    <Card className="shadow-2xl shadow-foreground/20">
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-4 gap-2">
-          {SWATCHES.map(([name, color]) => (
-            <div key={name} className="flex min-w-0 flex-col gap-1.5">
-              <span className={cn("aspect-square rounded-lg border", color)} />
-              <span className="truncate text-[0.625rem] text-muted-foreground">
-                {name}
-              </span>
-            </div>
-          ))}
-        </div>
-        <Separator />
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          radius
-          <span className="h-8 flex-1 rounded-lg border border-dashed border-foreground" />
-          lg
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="inverse">Inverse</Button>
-        </div>
-        <Separator />
-        <div className="flex items-center justify-between font-medium">
-          Dark mode
-          <Switch defaultChecked />
-        </div>
-      </CardContent>
-    </Card>
   )
 }
 
@@ -140,7 +96,6 @@ function Website() {
 }
 
 const PREVIEWS: Record<PreviewName, React.ComponentType> = {
-  tokens: Tokens,
   portfolio: PortfolioOverview,
   website: Website,
 }
