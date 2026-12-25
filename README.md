@@ -1,5 +1,7 @@
 # Veronica Magno: portfolio
 
+**Site no ar: https://veronicamdemoraes.github.io/veronica-magno-portfolio/**
+
 Site pessoal em Next.js, com [shadcn/ui](https://ui.shadcn.com) como design system.
 
 ## Começar
@@ -9,12 +11,13 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:3000. Páginas: `/` (com as seções `#work` e `#about`), `/work/radicant`, `/work/mozart` e `/design-system`.
+Abra http://localhost:3000. Páginas: `/` (com as seções `#work` e `#about`), `/work/<projeto>` e `/design-system`.
 
 ## Mudar textos e cases
 
 - `content/site.ts`: todo o texto do site, em inglês e português
-- `content/projects.ts`: os projetos; os que têm vídeo ganham página própria em `/work/<id>`
+- `content/projects.ts`: a lista de projetos da Home, na ordem em que aparecem
+- `content/cases.ts`: as páginas de projeto (`/work/<id>`), montadas com blocos
 - `public/photos` e `public/videos`: imagens e vídeos
 
 ## Mudar as cores

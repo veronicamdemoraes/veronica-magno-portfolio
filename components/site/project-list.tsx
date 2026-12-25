@@ -2,20 +2,15 @@
 
 import * as React from "react"
 import {
+  ArrowRightIcon,
   ArrowUpRightIcon,
-  BookSearchIcon,
-  BookTypeIcon,
   EyeIcon,
   FileDatabaseIcon,
   LayersIcon,
-  LayoutDashboardIcon,
   PlusIcon,
   RouteIcon,
   SparkleIcon,
-  SquareDashedSearchIcon,
   TargetIcon,
-  WallpaperIcon,
-  WorkflowIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -33,7 +28,9 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { CASES } from "@/content/cases"
 import {
+  FILTERS,
   PROJECTS,
   type HighlightIcon,
   type Project,
@@ -47,24 +44,18 @@ import {
   ScrollTrigger,
   useGSAP,
 } from "@/lib/motion/gsap"
+import { cn } from "@/lib/utils"
 
 const ICONS: Record<HighlightIcon, LucideIcon> = {
-  bookSearch: BookSearchIcon,
-  bookType: BookTypeIcon,
-  eye: EyeIcon,
+  route: RouteIcon,
   fileDatabase: FileDatabaseIcon,
   layers: LayersIcon,
-  layoutDashboard: LayoutDashboardIcon,
-  route: RouteIcon,
-  sparkles: SparkleIcon,
-  squareDashedSearch: SquareDashedSearchIcon,
   target: TargetIcon,
-  wallpaper: WallpaperIcon,
-  workflow: WorkflowIcon,
+  eye: EyeIcon,
+  sparkles: SparkleIcon,
 }
 
 type Filter = "all" | ProjectTag
-const FILTERS: Filter[] = ["all", "ai", "saas", "fintech", "ds", "docs", "web"]
 const filtered = (filter: Filter) =>
   PROJECTS.filter((p) => filter === "all" || p.tags.includes(filter))
 
@@ -148,7 +139,7 @@ export function ProjectList() {
           value={open}
           onValueChange={(value) => setOpen(value as string[])}
           onTransitionEnd={() => ScrollTrigger.refresh()}
-          className="mt-8 border-y"
+          className="in-lang-pt-BR:[--keywords:29rem] mt-8 border-y [--keywords:24rem]"
         >
           {projects.map((project, i) => (
             <AccordionItem key={project.id} value={project.id} data-reveal>
@@ -156,7 +147,7 @@ export function ProjectList() {
                 data-cursor={
                   open.includes(project.id) ? t.work.close : t.work.open
                 }
-                className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-6 hover:no-underline md:grid-cols-[3rem_minmax(0,1fr)_14rem_auto] md:gap-x-6 lg:grid-cols-[4rem_minmax(0,1fr)_15rem_5rem_auto] lg:py-8 xl:grid-cols-[5rem_minmax(0,1fr)_17rem_6rem_auto]"
+                className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-6 hover:no-underline md:grid-cols-[3rem_minmax(0,1fr)_14rem_auto] md:gap-x-6 lg:grid-cols-[4rem_minmax(0,1fr)_15rem_5rem_auto] lg:py-8 xl:grid-cols-[5rem_minmax(0,1fr)_17rem_6rem_auto] min-[88rem]:grid-cols-[5rem_minmax(0,1fr)_minmax(var(--keywords),max-content)_6rem_auto]"
                 icon={
                   <span className="col-start-3 row-start-1 grid size-11 place-items-center rounded-full border border-muted-foreground transition-[rotate,background-color,color] duration-600 ease-brand group-aria-expanded/accordion-trigger:rotate-45 group-aria-expanded/accordion-trigger:border-primary group-aria-expanded/accordion-trigger:bg-primary group-aria-expanded/accordion-trigger:text-primary-foreground max-md:row-span-2 md:col-start-4 lg:col-start-5">
                     <PlusIcon className="size-5" />
@@ -170,9 +161,9 @@ export function ProjectList() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="type-title wrap-anywhere transition-colors group-hover/accordion-trigger:text-primary max-sm:text-[1.1875rem]">
-                  {project.name}
+                  {project[lang].name}
                 </span>
-                <span className="type-label text-muted-foreground max-md:col-start-2 max-md:row-start-2">
+                <span className="type-label text-muted-foreground max-md:col-start-2 max-md:row-start-2 min-[88rem]:whitespace-nowrap">
                   {project[lang].keywords.join(" · ")}
                 </span>
                 <span className="hidden type-label text-muted-foreground lg:block">
@@ -191,11 +182,15 @@ export function ProjectList() {
   )
 }
 
-/** O projeto aberto: prévia e texto. Sem página própria, mostra os quatro destaques. */
+/** O projeto aberto: vídeo ou prévia (quando existe), texto e destaques. */
 function ProjectPanel({ project }: { project: Project }) {
   const { lang, t } = useLanguage()
   const text = project[lang]
-  const href = `/work/${project.id}`
+  const page = project.id in CASES ? `/work/${project.id}` : undefined
+  const link = page
+    ? { href: page, label: t.work.more, Icon: ArrowRightIcon }
+    : project.link && { ...project.link, Icon: ArrowUpRightIcon }
+  const { video, preview } = project
   const ref = React.useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -214,109 +209,113 @@ function ProjectPanel({ project }: { project: Project }) {
     { scope: ref }
   )
 
-  const info = (
-    <Card data-part size="lg" variant="glass">
-      <CardContent className="flex flex-1 flex-col gap-5">
-        <p>{text.summary}</p>
-        <dl className="flex flex-col gap-5">
-          {text.facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1">
-              <dt className="type-label text-muted-foreground">{fact.label}</dt>
-              <dd>{fact.text}</dd>
-            </div>
-          ))}
-        </dl>
-        {"video" in project && (
-          <LinkButton
-            href={href}
-            size="pill-sm"
-            className="roll mt-auto self-start text-primary-foreground! no-underline!"
-          >
-            <span className="roll-text">
-              {t.work.more}
-              <span className="sr-only"> — {project.name}</span>
-            </span>
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </LinkButton>
-        )}
-      </CardContent>
-    </Card>
-  )
-
-  if ("video" in project)
-    return (
-      <div
-        ref={ref}
-        className="grid gap-4 [--media:clamp(18rem,calc(100svh-15rem),42rem)] min-[60rem]:grid-cols-[auto_minmax(18rem,1fr)]"
-      >
-        <TransitionLink
-          href={href}
-          tabIndex={-1}
-          aria-hidden="true"
-          data-part
-          data-cursor={t.work.more}
-          className="relative block aspect-square overflow-hidden rounded-4xl min-[60rem]:h-full min-[60rem]:min-h-(--media) min-[60rem]:w-(--media)"
-        >
-          <video
-            src={asset(project.video)}
-            poster={asset(project.poster)}
-            className="pointer-events-none absolute inset-0 size-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            disablePictureInPicture
-          />
-        </TransitionLink>
-        {info}
-      </div>
-    )
-
   return (
     <div ref={ref} className="grid gap-4">
-      <div className="grid gap-4 min-[60rem]:grid-cols-[7fr_5fr]">
-        <div
-          data-part
-          className="flex flex-col gap-4 rounded-4xl bg-foreground p-4 text-background lg:p-6"
-        >
-          <ProjectPreview name={project.preview} />
-          <div className="light flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-input px-2 pt-3 text-foreground">
-            <span className="mr-auto text-lead font-semibold">
-              {project.short}
-            </span>
-            <span className="type-label text-muted-foreground">
-              {project.tags.map((tag) => t.filters[tag]).join(" · ")}
-            </span>
-            <span className="type-label text-muted-foreground">
-              {t.work.year}: {project.year}
-            </span>
-          </div>
-        </div>
-        {info}
-      </div>
-      <ol
-        aria-label={t.work.highlights}
-        className="grid gap-3 sm:grid-cols-2 min-[60rem]:grid-cols-4"
+      <div
+        className={cn(
+          "grid gap-4 [--media:clamp(18rem,calc(100svh-15rem),42rem)]",
+          video && "min-[60rem]:grid-cols-[auto_minmax(18rem,1fr)]",
+          preview && "min-[60rem]:grid-cols-[7fr_5fr]"
+        )}
       >
-        {text.highlights.map((item, i) => {
-          const Icon = ICONS[project.highlightIcons[i]]
-          return (
-            <li
-              key={i}
-              data-part
-              className="group/highlight flex flex-col gap-18 rounded-2xl bg-card p-6 text-card-foreground ring-1 ring-foreground/7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-foreground/20 motion-reduce:hover:translate-y-0 lg:py-8"
-            >
-              <Icon className="size-6 text-muted-foreground transition-[rotate,scale,color] duration-300 group-hover/highlight:scale-110 group-hover/highlight:-rotate-6 group-hover/highlight:text-foreground" />
-              <div className="mt-auto flex flex-col gap-2">
-                <h4 className="font-medium text-muted-foreground transition-colors group-hover/highlight:text-foreground">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-balance">{item.text}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
+        {video && page && (
+          <TransitionLink
+            href={page}
+            tabIndex={-1}
+            aria-hidden="true"
+            data-part
+            data-cursor={t.work.more}
+            className="relative block aspect-square overflow-hidden rounded-4xl min-[60rem]:h-full min-[60rem]:min-h-(--media) min-[60rem]:w-(--media)"
+          >
+            <video
+              src={asset(video)}
+              poster={project.poster && asset(project.poster)}
+              className="pointer-events-none absolute inset-0 size-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+            />
+          </TransitionLink>
+        )}
+        {preview && (
+          <div
+            data-part
+            className="flex flex-col gap-4 rounded-4xl bg-foreground p-4 text-background lg:p-6"
+          >
+            <ProjectPreview name={preview} />
+            <div className="light flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-input px-2 pt-3 text-foreground">
+              <span className="mr-auto text-lead font-semibold">
+                {text.short}
+              </span>
+              {!project.plainCaption && (
+                <>
+                  <span className="type-label text-muted-foreground">
+                    {project.tags.map((tag) => t.filters[tag]).join(" · ")}
+                  </span>
+                  <span className="type-label text-muted-foreground">
+                    {t.work.year}: {project.year}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+        <Card data-part size="lg" variant="glass">
+          <CardContent className="flex flex-1 flex-col gap-5 *:max-w-[62ch]">
+            <p className="whitespace-pre-line">{text.summary}</p>
+            <dl className="flex flex-col gap-5">
+              {text.facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-1">
+                  <dt className="type-label text-muted-foreground">
+                    {fact.label}
+                  </dt>
+                  <dd>{fact.text}</dd>
+                </div>
+              ))}
+            </dl>
+            {link && (
+              <LinkButton
+                href={link.href}
+                size="pill-sm"
+                className="roll mt-auto self-start text-primary-foreground! no-underline!"
+              >
+                <span className="roll-text">
+                  {link.label}
+                  <span className="sr-only"> — {text.name}</span>
+                </span>
+                <link.Icon data-icon="inline-end" />
+              </LinkButton>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+      {text.highlights && (
+        <ol
+          aria-label={t.work.highlights}
+          className="grid gap-3 sm:grid-cols-2 min-[60rem]:grid-cols-4"
+        >
+          {text.highlights.map((item, i) => {
+            const Icon = ICONS[item.icon]
+            return (
+              <li
+                key={i}
+                data-part
+                className="group/highlight flex flex-col gap-6 rounded-2xl bg-card p-5 text-card-foreground ring-1 ring-foreground/7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-foreground/20 motion-reduce:hover:translate-y-0 md:gap-18 md:p-6 lg:py-8"
+              >
+                <Icon className="size-6 text-muted-foreground transition-[rotate,scale,color] duration-300 group-hover/highlight:scale-110 group-hover/highlight:-rotate-6 group-hover/highlight:text-foreground" />
+                <div className="flex flex-1 flex-col gap-2">
+                  <h4 className="font-medium text-muted-foreground transition-colors group-hover/highlight:text-foreground">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm whitespace-pre-line">{item.text}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      )}
     </div>
   )
 }

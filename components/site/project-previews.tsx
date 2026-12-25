@@ -1,41 +1,8 @@
-import {
-  CornerDownLeftIcon,
-  PlusIcon,
-  SearchIcon,
-  TriangleAlertIcon,
-  XIcon,
-} from "lucide-react"
-
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item"
-import { Kbd } from "@/components/ui/kbd"
+import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Separator } from "@/components/ui/separator"
-import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { PreviewName } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
@@ -50,129 +17,6 @@ export function ProjectPreview({ name }: { name: PreviewName }) {
     >
       <Preview />
     </div>
-  )
-}
-
-function Notifications() {
-  return (
-    <Card className="shadow-2xl shadow-foreground/20">
-      <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardAction>
-          <Badge>3 new</Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <Tabs defaultValue="all">
-          <TabsList variant="line">
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="mentions">Mentions</TabsTrigger>
-            <TabsTrigger value="data">
-              Data <Badge variant="secondary">2</Badge>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <ItemGroup>
-          <Item variant="muted" size="sm">
-            <ItemMedia variant="icon">
-              <TriangleAlertIcon />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Data warning</ItemTitle>
-              <ItemDescription>
-                3 assets missing rent roll · 2 min
-              </ItemDescription>
-            </ItemContent>
-          </Item>
-          {[
-            ["AR", "A. Rocha", "Mentioned you in Scenario B · 12 min"],
-            ["JL", "J. Lima", "Shared Q3 strategy · 1 h"],
-          ].map(([initials, name, text]) => (
-            <Item key={initials} size="sm">
-              <ItemMedia>
-                <Avatar>
-                  <AvatarFallback>{initials}</AvatarFallback>
-                </Avatar>
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{name}</ItemTitle>
-                <ItemDescription>{text}</ItemDescription>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
-      </CardContent>
-    </Card>
-  )
-}
-
-const AGENTS = [
-  { name: "Valuation agent", text: "Analysing 12 assets…", progress: 68 },
-  { name: "Market scout", text: "Comparing 4 submarkets…", progress: 34 },
-  { name: "Report writer", text: "Summary ready" },
-]
-
-function Agents() {
-  return (
-    <Card className="dark bg-card">
-      <CardHeader>
-        <CardTitle>Agents</CardTitle>
-        <CardAction>
-          <Badge variant="ghost">
-            <span className="size-1.5 rounded-full bg-primary" />2 running
-          </Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ItemGroup>
-          {AGENTS.map(({ name, text, progress }, i) => (
-            <Item key={name} size="sm" className="bg-background">
-              <ItemMedia>
-                <Bot shape={i} />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{name}</ItemTitle>
-                <ItemDescription>{text}</ItemDescription>
-                {progress && <Progress value={progress} className="mt-1" />}
-              </ItemContent>
-              {!progress && (
-                <ItemActions>
-                  <Badge>Done</Badge>
-                </ItemActions>
-              )}
-            </Item>
-          ))}
-        </ItemGroup>
-        <InputGroup>
-          <InputGroupInput placeholder="Ask the agents…" />
-          <InputGroupAddon align="inline-end">
-            <Kbd>
-              <CornerDownLeftIcon />
-            </Kbd>
-          </InputGroupAddon>
-        </InputGroup>
-      </CardContent>
-    </Card>
-  )
-}
-
-function Bot({ shape }: { shape: number }) {
-  return (
-    <span
-      className={cn(
-        "relative flex size-9 items-center justify-center gap-1.25 text-primary-foreground",
-        "before:absolute before:-top-1.5 before:h-2 before:w-0.75 before:rotate-14 before:rounded-full before:bg-inherit",
-        "*:h-1.75 *:w-1 *:rounded-full *:bg-current",
-        [
-          "rounded-[40%_40%_46%_46%] bg-primary",
-          "rounded-full bg-emphasis",
-          "rounded-lg bg-foreground",
-        ][shape]
-      )}
-    >
-      <i />
-      <i />
-    </span>
   )
 }
 
@@ -214,95 +58,6 @@ function Tokens() {
           <Switch defaultChecked />
         </div>
       </CardContent>
-    </Card>
-  )
-}
-
-const STRATEGIES = [
-  ["Core", "Stable income · low leverage"],
-  ["Value-add", "Refurbish · reposition"],
-  ["Opportunistic", "Develop · higher risk"],
-]
-
-function Strategy() {
-  return (
-    <Card className="shadow-2xl shadow-foreground/20">
-      <CardHeader>
-        <CardTitle>Strategy templates</CardTitle>
-        <CardAction>
-          <Button variant="inverse" size="xs">
-            <PlusIcon data-icon="inline-start" />
-            New
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ItemGroup>
-          {STRATEGIES.map(([name, text], i) => (
-            <Item
-              key={name}
-              size="sm"
-              variant="outline"
-              className={cn(!i && "border-foreground bg-secondary")}
-            >
-              <ItemMedia>
-                <span
-                  className={cn(
-                    "size-4 rounded-full border border-foreground",
-                    !i && "border-5"
-                  )}
-                />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{name}</ItemTitle>
-                <ItemDescription>{text}</ItemDescription>
-              </ItemContent>
-              {!i && (
-                <ItemActions>
-                  <Badge>Default</Badge>
-                </ItemActions>
-              )}
-            </Item>
-          ))}
-        </ItemGroup>
-        <div className="flex items-center gap-3 text-xs whitespace-nowrap">
-          Hold period
-          <Slider defaultValue={[58]} />
-          <b>7 yrs</b>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function HelpCenter() {
-  return (
-    <Card className="grid grid-cols-[1fr_1.35fr] gap-0 py-0 shadow-2xl shadow-foreground/20">
-      <div className="flex flex-col gap-2 p-4 *:h-2 *:rounded-sm *:bg-secondary">
-        <span className="h-3! w-3/5 bg-input!" />
-        <span />
-        <span className="w-4/5" />
-        <span className="w-2/5" />
-      </div>
-      <div className="flex flex-col gap-3 border-l p-4 text-xs">
-        <p className="flex items-center justify-between text-sm font-semibold">
-          Help Center <XIcon className="size-4" />
-        </p>
-        <InputGroup className="h-8">
-          <InputGroupInput placeholder="Search docs…" className="text-xs" />
-          <InputGroupAddon>
-            <SearchIcon />
-          </InputGroupAddon>
-        </InputGroup>
-        <p className="text-muted-foreground">What’s new</p>
-        <ul className="flex flex-col divide-y *:py-2">
-          <li className="flex items-center gap-1.5">
-            <Badge>Release</Badge>Notifications
-          </li>
-          <li>Getting started</li>
-          <li>Data warnings explained</li>
-        </ul>
-      </div>
     </Card>
   )
 }
@@ -385,11 +140,7 @@ function Website() {
 }
 
 const PREVIEWS: Record<PreviewName, React.ComponentType> = {
-  notifications: Notifications,
-  agents: Agents,
-  website: Website,
   tokens: Tokens,
-  strategy: Strategy,
-  helpcenter: HelpCenter,
   portfolio: PortfolioOverview,
+  website: Website,
 }

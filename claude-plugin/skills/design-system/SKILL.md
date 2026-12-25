@@ -19,8 +19,8 @@ Build every interface of Veronica's personal portfolio from this system. Reply i
 - Components: `components/ui/*`. Import as `@/components/ui/button`.
 - Theme: the CSS variables in `app/globals.css` (`:root` for light, `.dark` for dark). This is the only place where colors and radius live.
 - Saved themes: `themes/vero.json` (her brand, in use) and `themes/shadcn.json` (the library default).
-- Content: `content/site.ts` (every text, English and Portuguese) and `content/projects.ts` (the projects). Never write site copy inside a component.
-- Pages: `/` is one page (hero, showcase, `#work`, `#about`, skills map, contact); each project with a video has its own page at `/work/<id>`.
+- Content: `content/site.ts` (every text, English and Portuguese) and `content/projects.ts` (the project list) and `content/cases.ts` (the project pages). Never write site copy inside a component.
+- Pages: `/` is one page (hero, showcase, `#work`, `#about`, skills map, contact); projects listed in `content/cases.ts` have their own page at `/work/<id>`.
 - Site pieces: `components/site/*` (hero, interface-showcase, project-list, project-previews, about, skills-map, case-page, header, footer). Motion: `components/motion/*` and `lib/motion/*`.
 - Living page: `/design-system` shows every token and component, and lets her edit colors.
 
@@ -45,11 +45,11 @@ When the repository is available, its files win over this text. Read `components
 
 | Class | Band | Where |
 | --- | --- | --- |
-| `dark` | black | hero, about, project opening, footer |
-| `light` | white paper | showcase, skills map, project steps |
+| `dark` | black | hero, about, project pages, footer |
+| `light` | white paper | showcase, skills map |
 | `band` | blue | "Magno.", work, "My philosophy" |
 | `band-primary` | yellow | hero bio |
-| `band-emphasis` | orange | next project, "Let's talk" |
+| `band-emphasis` | orange | "Let's talk" |
 
 Add `paper` (black and color bands) or `paper-white` (white bands) for the crumpled paper texture. The work band stays flat.
 
@@ -73,10 +73,13 @@ Reuse what exists before writing new motion:
 
 ## Add a project
 
-Copy a block in `content/projects.ts` and write both languages. Ask Veronica for facts, dates and results; never invent them.
+Write both languages. Ask Veronica for facts, dates and results; never invent them.
 
-- With its own page: give it `video`, `poster` and one `stepImages` file per highlight, in `public/videos` and `public/photos/<id>`. The page at `/work/<id>` is created by itself.
-- Without a page: give it a `preview`, a small interface in `components/site/project-previews.tsx` made with the site components and fictional data.
+1. **In the list:** add a block to `content/projects.ts`; the array order is the order on the page. Give it `video` + `poster`, or a `preview` (a small interface in `components/site/project-previews.tsx`), or neither: the text card then takes the full width. `link` points outside the site.
+2. **With its own page:** add the same id to `content/cases.ts`. The page `/work/<id>` is created by itself. Each section is a list of blocks: `heading`, `text`, `cards`, `stats`, `steps`, `screens`, `compare`, `agents`, `flow`. They are drawn in `components/site/case-blocks.tsx`.
+3. **Screens still missing:** leave `media` out. Only the text card shows, never an empty frame.
+
+Looping videos use `LoopVideo`, which loads and plays only near the screen.
 
 ## References
 

@@ -1,19 +1,21 @@
 import type { Metadata } from "next"
 
 import { CasePage } from "@/components/site/case-page"
-import { CASES } from "@/content/projects"
+import { CASES } from "@/content/cases"
+import { PROJECTS } from "@/content/projects"
 
 type Props = { params: Promise<{ id: string }> }
 
 export const dynamicParams = false
 
-export const generateStaticParams = () => CASES.map(({ id }) => ({ id }))
+export const generateStaticParams = () =>
+  Object.keys(CASES).map((id) => ({ id }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  const project = CASES.find((p) => p.id === id)!
+  const project = PROJECTS.find((p) => p.id === id)!
   return {
-    title: `${project.name} — Veronica Magno`,
+    title: `${project.en.name} — Veronica Magno`,
     description: project.en.phrase,
   }
 }

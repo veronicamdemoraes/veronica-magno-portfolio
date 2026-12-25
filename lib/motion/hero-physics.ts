@@ -7,13 +7,13 @@ import { reducedMotion } from "./gsap"
 const STEP = 1000 / 60
 const MAX_MADE = 10
 const MADE_LOOKS = ["", "band", "emphasis", "primary", "ink"]
-/** "Magno." é um pouco maior que "Veronica". */
-const LAST_SCALE = 1.25
 
 type Item = { el: HTMLElement; body: Body; w: number; h: number }
 
 const visible = (el: HTMLElement) => el.offsetWidth > 0
 const isDesktop = () => window.innerWidth >= 1024
+/** "Magno." é um pouco maior que "Veronica". */
+const lastScale = () => (isDesktop() ? 1.25 : 1.225)
 
 /** As duas linhas gigantes ocupam a largura toda e o pôster cabe na primeira tela. */
 export function fitHero(hero: HTMLElement) {
@@ -25,12 +25,14 @@ export function fitHero(hero: HTMLElement) {
     el.style.fontSize = "100px"
     return (100 * room(el)) / el.offsetWidth
   }
-  let size = Math.min(measure(first), measure(last) / LAST_SCALE)
+  let size = Math.min(measure(first), measure(last) / lastScale())
 
   const apply = () => {
     first.style.fontSize = `${size}px`
-    last.style.fontSize = `${size * LAST_SCALE}px`
+    last.style.fontSize = `${size * lastScale()}px`
     last.style.marginLeft = ""
+    // No celular, as duas linhas começam na mesma margem.
+    if (!isDesktop()) return 0
     // "Magno." começa embaixo do "o" de "Veronica"
     const text = first.firstChild as Text
     const o = text.data.toLowerCase().indexOf("o")
@@ -129,9 +131,19 @@ export function heroPhysics(
     M.Body.setAngularVelocity(item.body, (Math.random() - 0.5) * 0.04)
   }
 
+  /** No celular e no tablet as peças param em cima de "Veronica", que fica sempre legível. */
+  function floorY() {
+    if (isDesktop()) return floorBand.offsetTop
+    const name = hero.querySelector<HTMLElement>(".hero-letters")!
+    const box = name.getBoundingClientRect()
+    const capitals = parseFloat(getComputedStyle(name).fontSize) * 0.76
+    const top = box.top - hero.getBoundingClientRect().top
+    return top + (box.height - capitals) / 2 - 2
+  }
+
   function walls() {
     const thick = 300
-    const floor = floorBand.offsetTop
+    const floor = floorY()
     const block = (
       x: number,
       y: number,

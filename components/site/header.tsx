@@ -21,13 +21,13 @@ const PAGES = [
 export function Header() {
   const { lang, setLang, t } = useLanguage()
   return (
-    <header className="dark absolute inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-3 px-8 text-foreground">
+    <header className="dark absolute inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-3 px-gutter text-foreground md:px-8">
       <TransitionLink
         href="/"
         aria-label={t.nav.homeLabel}
         className="flex min-h-11 items-center text-lg leading-none font-medium tracking-tight sm:text-xl"
       >
-        Ver
+        VER
         <Asterisk className="ml-[0.06em] size-[0.72em] translate-y-[0.05em] text-emphasis" />
       </TransitionLink>
       <div className="flex items-center gap-4">
@@ -117,7 +117,7 @@ export function SubNav() {
       ref={ref}
       aria-label={t.nav.label}
       className={cn(
-        "sticky top-2 z-55 mt-(--nav-top) flex h-0 justify-end px-gutter lg:justify-center",
+        "sticky top-2 z-55 mt-(--nav-top) flex h-0 justify-end px-gutter max-lg:pr-1 lg:justify-center",
         state.stuck ? state.band : "dark"
       )}
     >

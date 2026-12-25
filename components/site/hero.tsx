@@ -69,7 +69,7 @@ export function Hero() {
           id="home-title"
           tabIndex={-1}
           aria-label="Veronica Magno"
-          className="light min-w-0 text-background outline-none"
+          className="hero-title light min-w-0 text-background outline-none"
         >
           <span className="hero-letters type-display">{t.hero.first}</span>
         </h1>
@@ -121,7 +121,7 @@ export function Hero() {
         >
           8px
         </div>
-        <div data-look="ink" data-desktop className="piece">
+        <div data-look="ink" className="piece">
           <CheckIcon strokeWidth={3} /> On brand
         </div>
         <div data-look="emphasis" className="piece">
@@ -130,7 +130,6 @@ export function Hero() {
         <div
           data-look="paper"
           data-shape="circle"
-          data-desktop
           className="piece piece-spark"
         >
           <Asterisk />
@@ -141,7 +140,7 @@ export function Hero() {
           </svg>
           <span>Vero</span>
         </div>
-        <div data-look="paper" data-desktop className="piece">
+        <div data-look="paper" className="piece">
           AI agents
         </div>
       </div>

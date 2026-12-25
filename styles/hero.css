@@ -19,16 +19,21 @@
   opacity: 0.55;
 }
 .hero-band {
-  padding-inline: 2rem;
+  padding-inline: var(--spacing-gutter);
 }
 .hero-top {
   position: relative;
   flex: 1;
   display: grid;
   align-content: end;
+  grid-template-rows: auto minmax(11rem, 1fr) auto;
   gap: 5cqw 3cqw;
-  padding-top: calc(var(--header-h) + var(--subnav-h) + 4cqw);
+  padding-top: calc(var(--header-h) + var(--subnav-h) + 1.75rem);
   padding-bottom: 3cqw;
+}
+/* No celular e no tablet: etiqueta no alto, peças no meio, nome embaixo na largura toda. */
+.hero-title {
+  grid-row: 3;
 }
 .hero-middle {
   padding-block: 3.6cqw 3.4cqw;
@@ -50,7 +55,7 @@
 
 /* Foto redonda e etiqueta */
 .hero-badge {
-  --size: 15cqw;
+  --size: 19cqw;
   display: flex;
   align-items: center;
 }
@@ -93,17 +98,23 @@
   align-items: center;
   height: var(--size);
   margin-left: calc(var(--size) * -0.555);
-  padding: 0 6cqw 0 9.7cqw;
+  padding: 0 7cqw 0 13cqw;
   border-radius: 999px;
   background: var(--band);
   color: var(--band-foreground);
-  font-size: 3.8cqw;
+  font-size: 5cqw;
   white-space: nowrap;
 }
 
 @media (min-width: 64rem) {
+  .hero-band {
+    padding-inline: 2rem;
+  }
+  .hero-title {
+    grid-row: auto;
+  }
   .hero-top {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template: none / minmax(0, 1fr) auto;
     padding-top: calc(var(--header-h) + 1.2cqw);
     padding-bottom: 1.4cqw;
   }

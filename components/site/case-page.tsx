@@ -1,33 +1,33 @@
 "use client"
 
 import * as React from "react"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { TransitionLink } from "@/components/motion/motion-provider"
+import { CaseBlocks } from "@/components/site/case-blocks"
 import { useLanguage } from "@/components/site/language"
 import { LinkButton } from "@/components/site/link-button"
+import { LoopVideo } from "@/components/site/loop-video"
 import { SiteMain } from "@/components/site/site-main"
 import { Button } from "@/components/ui/button"
-import { CASES } from "@/content/projects"
+import { CASES, type Case } from "@/content/cases"
+import { PROJECTS } from "@/content/projects"
 import { asset } from "@/lib/asset"
 import { reducedMotion } from "@/lib/motion/gsap"
 import { cn } from "@/lib/utils"
 
-/** Página de um projeto: abertura preta, etapas no papel branco e o próximo em laranja. */
+/** Página de um projeto: uma coluna sobre o preto, com as seções separadas por um fio. */
 export function CasePage({ id }: { id: string }) {
   const { lang, t } = useLanguage()
-  const index = CASES.findIndex((project) => project.id === id)
-  const project = CASES[index]
-  const next = CASES[(index + 1) % CASES.length]
-  const text = project[lang]
-  const [title, client] = project.name.split(" — ")
-  const steps = React.useRef<HTMLOListElement>(null)
+  const { film, plain, [lang]: text } = CASES[id]
+  const project = PROJECTS.find((p) => p.id === id)!
+  const ref = React.useRef<HTMLDivElement>(null)
   const [active, setActive] = React.useState(0)
 
   React.useEffect(() => {
     const read = () => {
-      const passed = [...steps.current!.children].filter(
-        (step) => step.getBoundingClientRect().top <= window.innerHeight * 0.45
+      const passed = [...ref.current!.querySelectorAll("section")].filter(
+        (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.45
       ).length
       setActive(Math.max(0, passed - 1))
     }
@@ -36,85 +36,119 @@ export function CasePage({ id }: { id: string }) {
     return () => window.removeEventListener("scroll", read)
   }, [])
 
-  function goTo(i: number) {
-    const step = steps.current!.children[i]
-    step.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" })
-    step.querySelector("h2")!.focus({ preventScroll: true })
+  function goTo(target: Element) {
+    target.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" })
+    target.querySelector("h2")?.focus({ preventScroll: true })
   }
-
-  const facts = [
-    {
-      label: t.project.summary,
-      text: text.summary,
-      look: "band sm:col-span-2",
-    },
-    ...text.facts.map((fact) => ({ ...fact, look: "sm:col-span-2" })),
-    { label: t.work.year, text: project.year, look: "" },
-    { label: t.project.type, text: text.keywords.join(", "), look: "" },
-  ]
+  const goToSection = (i: number) =>
+    goTo(ref.current!.querySelectorAll("section")[i])
 
   return (
-    <SiteMain title={`${project.name} — Veronica Magno`}>
-      <section
+    <SiteMain title={`${project[lang].name} — Veronica Magno`}>
+      <div
+        ref={ref}
         data-band="dark"
-        className="paper dark bg-background px-gutter pt-[calc(var(--header-h)+var(--subnav-h)+2.5rem)] pb-section text-foreground lg:pt-[calc(var(--header-h)+3rem)]"
+        className="paper dark bg-background text-foreground"
       >
-        <div className="mx-auto max-w-420">
-          <LinkButton
+        <nav
+          aria-label={t.project.sections}
+          className="fixed top-1/2 left-3 z-5 hidden -translate-y-1/2 min-[88rem]:block"
+        >
+          <ul>
+            {text.sections.map((section, i) => (
+              <li key={i}>
+                <Button
+                  variant="ghost"
+                  aria-label={section.title}
+                  aria-current={i === active ? "true" : undefined}
+                  onClick={() => goToSection(i)}
+                  className="group/rail h-6 w-13 justify-start p-0 hover:bg-transparent"
+                >
+                  <span className="h-0.5 w-3 rounded-full bg-muted-foreground/60 transition-[width,background-color] duration-300 ease-brand group-hover/rail:w-8 group-hover/rail:bg-foreground group-aria-current/rail:w-12 group-aria-current/rail:bg-emphasis" />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mx-auto max-w-[71.375rem] px-gutter pt-[calc(var(--header-h)+var(--subnav-h)+1.25rem)] pb-12 lg:pt-[calc(var(--header-h)+3rem)] min-[76rem]:px-0">
+          <TransitionLink
             href="/#work"
-            variant="line"
-            size="pill-sm"
-            className="group/back"
+            className="group/back inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeftIcon
-              data-icon="inline-start"
-              className="transition-transform group-hover/back:-translate-x-0.5"
-            />
+            <ArrowLeftIcon className="size-4.5 transition-transform group-hover/back:-translate-x-0.5" />
             {t.project.back}
-          </LinkButton>
-          {client && (
-            <p className="mt-8 text-[1.0625rem] font-medium text-primary">
-              {client}
-            </p>
-          )}
+          </TransitionLink>
+          <p className="pt-5 text-xl leading-normal text-muted-foreground md:pt-10 md:text-2xl">
+            {text.kicker}
+          </p>
           <h1
             tabIndex={-1}
+            className="light max-w-[21ch] bg-transparent pt-2 type-display text-[clamp(2.5rem,1.6rem+3.4vw,4.75rem)] leading-[0.94] tracking-[-0.015em] text-balance text-background normal-case outline-none"
+          >
+            {text.title}
+          </h1>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-5 text-[0.8125rem] text-muted-foreground">
+            {text.tags.map((tag) => (
+              <li
+                key={tag}
+                className="not-first:before:mr-3 not-first:before:content-['·']"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+          {!plain && (
+            <ul className="flex flex-wrap gap-2 pt-7 md:gap-x-4 md:gap-y-3">
+              {text.sections.map((section, i) => (
+                <li key={i}>
+                  <Button
+                    variant="line"
+                    onClick={() => goToSection(i)}
+                    className="h-11 rounded-full border-input px-4 text-[0.9375rem] font-normal md:px-5 md:text-base"
+                  >
+                    {section.title}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {film && <Film film={film} label={project[lang].short} />}
+          <div
             className={cn(
-              "light max-w-[12ch] type-display text-background outline-none",
-              client ? "mt-3" : "mt-8"
+              "grid gap-3 min-[60rem]:grid-cols-[1.137fr_1fr] min-[60rem]:gap-4",
+              film ? "mt-4" : "mt-[clamp(2.5rem,1rem+5vw,5.5rem)]"
             )}
           >
-            {title}
-          </h1>
-          <p className="mt-8 max-w-[34ch] text-[clamp(1.125rem,1rem+0.5vw,1.5rem)] leading-tight text-balance">
-            {text.phrase}
-          </p>
-          <div className="mt-16 grid gap-3 min-[60rem]:grid-cols-2">
-            <video
-              src={asset(project.video)}
-              poster={asset(project.poster)}
-              aria-label={project.short}
-              className="aspect-square size-full min-w-0 rounded-4xl bg-card object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              disablePictureInPicture
-            />
-            <dl className="grid min-w-0 gap-3 sm:grid-cols-2 min-[60rem]:grid-rows-[1fr_auto_auto]">
-              {facts.map((fact, i) => (
+            <div className="band flex flex-col justify-between gap-4 rounded-3xl bg-background p-4">
+              <p className="dark rounded-2xl bg-background p-5 leading-normal whitespace-pre-line text-foreground">
+                {text.intro}
+              </p>
+              <Button
+                variant="line"
+                onClick={() =>
+                  goTo(document.getElementById("screens")!.closest("section")!)
+                }
+                className="dark h-11 self-end rounded-full bg-background px-5.5! text-[0.9375rem]"
+              >
+                {t.project.screens}
+                <ArrowDownIcon data-icon="inline-end" />
+              </Button>
+            </div>
+            <dl className="grid grid-cols-2 gap-3">
+              {text.facts.map((fact, i) => (
                 <div
                   key={fact.label}
                   className={cn(
-                    "rounded-4xl p-6 text-foreground min-[60rem]:p-8",
-                    i ? "bg-card" : "bg-background",
-                    fact.look
+                    "flex min-h-25 min-w-0 flex-col justify-end rounded-2xl border bg-card p-4 text-card-foreground md:px-5",
+                    // Cinco fatos: o do meio, mais longo, ocupa a largura toda.
+                    text.facts.length === 5 && i === 2 && "col-span-2"
                   )}
                 >
-                  <dt className="text-sm font-medium text-muted-foreground">
+                  <dt className="font-medium text-muted-foreground">
                     {fact.label}
                   </dt>
-                  <dd className={cn("mt-2", !i && "text-lead leading-normal")}>
+                  <dd className="mt-2 text-[0.9375rem] leading-normal">
                     {fact.text}
                   </dd>
                 </div>
@@ -122,83 +156,116 @@ export function CasePage({ id }: { id: string }) {
             </dl>
           </div>
         </div>
-      </section>
 
-      <section
-        data-band="light"
-        aria-label={t.project.process}
-        className="light paper-white bg-background px-gutter py-section text-foreground"
-      >
-        <div className="mx-auto grid max-w-420 items-start gap-16 xl:grid-cols-[13rem_minmax(0,1fr)]">
-          <ul className="flex flex-wrap gap-2 xl:sticky xl:top-26 xl:flex-col xl:gap-0">
-            {text.highlights.map((step, i) => (
-              <li key={i}>
-                <Button
-                  variant="line"
-                  aria-current={i === active ? "true" : undefined}
-                  onClick={() => goTo(i)}
-                  className={cn(
-                    "h-11 rounded-full border-input px-4 text-[0.9375rem] hover:border-foreground hover:bg-transparent hover:text-foreground",
-                    "xl:gap-3 xl:border-0 xl:px-0 xl:text-muted-foreground xl:hover:text-foreground xl:aria-current:text-foreground",
-                    "xl:before:size-2 xl:before:rounded-full xl:before:bg-input xl:before:transition-[scale,background-color] xl:aria-current:before:scale-135 xl:aria-current:before:bg-emphasis"
-                  )}
-                >
-                  {step.title}
-                </Button>
-              </li>
-            ))}
-          </ul>
-          <ol
-            ref={steps}
-            className="grid min-w-0 gap-[clamp(4.5rem,2rem+7vw,8.5rem)]"
+        {text.sections.map((section, i) => (
+          <section
+            key={i}
+            aria-labelledby={`section-${i}`}
+            className="relative px-gutter pt-[clamp(4.5rem,2.5rem+6vw,10rem)] pb-[clamp(3.5rem,2rem+4vw,6rem)]"
           >
-            {text.highlights.map((step, i) => (
-              <li key={i} className="min-w-0 scroll-mt-24">
-                <div className="grid gap-4 min-[60rem]:grid-cols-2 min-[60rem]:items-end min-[60rem]:gap-12">
-                  <h2 tabIndex={-1} className="type-statement outline-none">
-                    {step.title}
-                  </h2>
-                  <p className="max-w-[46ch] text-lead leading-normal text-foreground/80">
-                    {step.text}
-                  </p>
+            <Thread dot />
+            <div className="mx-auto max-w-[69.75rem]">
+              <h2
+                id={`section-${i}`}
+                tabIndex={-1}
+                className="light bg-transparent type-statement text-background outline-none"
+              >
+                {section.title}
+              </h2>
+              {section.intro && section.media && (
+                <div className="grid gap-10 min-[60rem]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] min-[60rem]:gap-[clamp(2.5rem,5vw,5rem)]">
+                  <div>
+                    <CaseBlocks blocks={section.intro} />
+                  </div>
+                  <SideMedia {...section.media} />
                 </div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={asset(project.stepImages[i])}
-                  alt={step.title}
-                  loading="lazy"
-                  className="rise mt-8 w-full rounded-4xl border bg-popover"
-                />
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+              )}
+              <div>
+                <CaseBlocks blocks={section.blocks} />
+              </div>
+            </div>
+          </section>
+        ))}
 
-      <section
-        data-band="band-emphasis"
-        className="paper band-emphasis bg-background text-primary-foreground"
-      >
-        <TransitionLink
-          href={`/work/${next.id}`}
-          className="group/next block px-gutter py-[clamp(3.5rem,2rem+6vw,7.5rem)] outline-none focus-visible:ring-3 focus-visible:ring-primary-foreground focus-visible:ring-inset"
-        >
-          <span className="mx-auto grid max-w-420 gap-3">
-            <span className="text-[1.0625rem] font-semibold">
-              {t.project.next}
-            </span>
-            <span className="flex items-center justify-between gap-6">
-              <span className="type-display text-[calc(var(--text-display)*0.8)] text-balance">
-                {next.name.split(" — ")[0]}
-              </span>
-              <ArrowRightIcon
-                strokeWidth={2.2}
-                className="size-[clamp(2.5rem,1rem+6vw,6.5rem)] shrink-0 transition-transform duration-500 ease-brand group-hover/next:translate-x-3"
-              />
-            </span>
-          </span>
-        </TransitionLink>
-      </section>
+        {!plain && (
+          <div className="relative grid place-items-center px-gutter py-[clamp(4rem,2rem+5vw,7rem)]">
+            <Thread />
+            <LinkButton
+              href="/#work"
+              variant="line"
+              className="h-11 rounded-full px-5.5! text-[0.9375rem]"
+            >
+              {t.project.all}
+              <ArrowUpRightIcon data-icon="inline-end" />
+            </LinkButton>
+          </div>
+        )}
+      </div>
     </SiteMain>
+  )
+}
+
+/** Fio que separa as seções. */
+function Thread({ dot }: { dot?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-x-gutter top-0 h-px bg-linear-to-r from-transparent via-border via-8% to-transparent"
+    >
+      {dot && (
+        <span className="absolute -top-px left-0 size-0.75 rounded-full bg-foreground min-[75rem]:left-[calc(50%-37.5rem)]" />
+      )}
+    </span>
+  )
+}
+
+function SideMedia({ src, alt }: { src: string; alt: string }) {
+  const className =
+    "h-auto w-full max-w-130 rounded-3xl min-[60rem]:mt-[clamp(2rem,1rem+3vw,4.5rem)] min-[60rem]:justify-self-end"
+  return src.endsWith(".mp4") ? (
+    <LoopVideo
+      src={src}
+      width={720}
+      height={900}
+      aria-label={alt}
+      className={className}
+    />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(src)} alt={alt} loading="lazy" className={className} />
+  )
+}
+
+/** Vídeo largo: a beirada desfocada do próprio filme preenche as laterais. */
+function Film({
+  film,
+  label,
+}: {
+  film: NonNullable<Case["film"]>
+  label: string
+}) {
+  const side = {
+    backgroundImage: `url(${asset(film.poster)})`,
+    backgroundSize: `calc(100% / ${film.edge}) 100%`,
+  }
+  return (
+    <div className="relative mt-[clamp(2.5rem,1rem+5vw,5.5rem)] aspect-square overflow-hidden rounded-3xl bg-card md:aspect-video">
+      <span
+        aria-hidden="true"
+        style={side}
+        className="absolute -inset-y-[2%] left-0 w-[27%] -scale-x-100 bg-left bg-no-repeat blur-[10px]"
+      />
+      <span
+        aria-hidden="true"
+        style={side}
+        className="absolute -inset-y-[2%] right-0 w-[27%] -scale-x-100 bg-right bg-no-repeat blur-[10px]"
+      />
+      <LoopVideo
+        src={film.video}
+        poster={asset(film.poster)}
+        aria-label={label}
+        className="absolute inset-0 size-full object-contain md:mask-[linear-gradient(90deg,transparent_21.9%,black_26%,black_74%,transparent_78.1%)]"
+      />
+    </div>
   )
 }

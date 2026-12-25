@@ -24,7 +24,7 @@ Change the look in one place, `app/globals.css`, and let every component follow.
 | Request | Tokens |
 | --- | --- |
 | Amarelo: botão e faixa da apresentação | `primary` and `primary-foreground` |
-| Laranja: palavras em destaque, "Magno.", faixa do próximo projeto | `emphasis` |
+| Laranja: palavras em destaque, "Magno." | `emphasis` |
 | Fundo do site | `background` and `foreground` |
 | Cards | `card` and `card-foreground` |
 | Menus e janelas | `popover` and `popover-foreground` |

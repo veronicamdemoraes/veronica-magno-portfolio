@@ -104,7 +104,7 @@ export function About() {
                 tabIndex={0}
                 aria-label={text.journey}
                 data-lenis-prevent
-                className="flex max-h-96 scrollbar-thin flex-col overflow-y-auto overscroll-contain pr-2 outline-none focus-visible:ring-2 focus-visible:ring-ring xl:max-h-none xl:min-h-60 xl:flex-[1_1_0]"
+                className="flex scrollbar-thin flex-col outline-none focus-visible:ring-2 focus-visible:ring-ring md:max-h-96 md:overflow-y-auto md:overscroll-contain md:pr-2 xl:max-h-none xl:min-h-60 xl:flex-[1_1_0]"
               >
                 {t.journey.map((step, i) => (
                   <li key={i} className="flex flex-col gap-1 border-t py-4">
@@ -151,12 +151,12 @@ export function About() {
                   return (
                     <li
                       key={i}
-                      className="flex flex-col gap-2 rounded-2xl bg-card p-6 text-card-foreground ring-1 ring-foreground/7 md:row-span-3 md:grid md:grid-rows-subgrid xl:px-3.5 xl:py-4"
+                      className="flex flex-col gap-2 rounded-2xl bg-card p-5 text-card-foreground ring-1 ring-foreground/7 md:row-span-3 md:grid md:grid-rows-subgrid md:p-6 xl:px-3.5 xl:py-4"
                     >
                       <Icon
                         aria-hidden="true"
                         strokeWidth={1.75}
-                        className="mb-8 size-6 text-muted-foreground"
+                        className="mb-2 size-6 text-muted-foreground md:mb-8"
                       />
                       <h4 className="leading-tight font-medium text-muted-foreground">
                         {item.title}
